@@ -6,63 +6,81 @@
    "nome": "Apple iPhone 17 256GB Nero",
    "negozio": "MediaWorld",
    "categoria": "Smartphone",
-   "url": "https://www.mediaworld.it/it/product/_apple-iphone-17-256-gb-nero-162258096.html"
+   "url": "https://www.mediaworld.it/it/product/_apple-iphone-17-256-gb-nero-162258096.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-galaxy-s25-512",
    "nome": "Samsung Galaxy S25 512GB Navy",
    "negozio": "MediaWorld",
    "categoria": "Smartphone",
-   "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-s25-512-gb-blu-marino-149593346.html"
+   "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-s25-512-gb-blu-marino-149593346.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-switch-2",
    "nome": "Nintendo Switch 2",
    "negozio": "MediaWorld",
    "categoria": "Console",
-   "url": "https://www.mediaworld.it/it/product/_nintendo-switch-2-nero-154851883.html"
+   "url": "https://www.mediaworld.it/it/product/_nintendo-switch-2-nero-154851883.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-airpods-pro-3",
    "nome": "Apple AirPods Pro 3",
    "negozio": "MediaWorld",
    "categoria": "Audio",
-   "url": "https://www.mediaworld.it/it/product/_apple-airpods-pro-3-187780.html"
+   "url": "https://www.mediaworld.it/it/product/_apple-airpods-pro-3-187780.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-dyson-v15",
    "nome": "Dyson V15 Detect Absolute",
    "negozio": "MediaWorld",
    "categoria": "Pulizia casa",
-   "url": "https://www.mediaworld.it/it/product/_dyson-dyson-v15-detect-absolute-scopa-elettrica-senza-filo-senza-sacco-660-w-191532.html"
+   "url": "https://www.mediaworld.it/it/product/_dyson-dyson-v15-detect-absolute-scopa-elettrica-senza-filo-senza-sacco-660-w-191532.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-airwrap-id",
    "nome": "Dyson Airwrap i.d. Lisci-Mossi",
    "negozio": "MediaWorld",
    "categoria": "Cura persona",
-   "url": "https://www.mediaworld.it/it/product/_multi-styler-dyson-airwrap-id-lisci-mossi-496363.html"
+   "url": "https://www.mediaworld.it/it/product/_multi-styler-dyson-airwrap-id-lisci-mossi-496363.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-magnifica-evo",
    "nome": "De'Longhi Magnifica Evo ECAM290.81.TB",
    "negozio": "MediaWorld",
    "categoria": "Cucina",
-   "url": "https://www.mediaworld.it/it/product/_macchina-caffe-espresso-delonghi-magnifica-evo-ecam29081tb-1450-w-nero-titanio-141921315.html"
+   "url": "https://www.mediaworld.it/it/product/_macchina-caffe-espresso-delonghi-magnifica-evo-ecam29081tb-1450-w-nero-titanio-141921315.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-ninja-double-stack",
    "nome": "Ninja Double Stack XL 9,5L friggitrice ad aria",
    "negozio": "MediaWorld",
    "categoria": "Cucina",
-   "url": "https://www.mediaworld.it/it/product/_friggitrice-ad-aria-ninja-airfryer-flexdrawer-104l-364256.html"
+   "url": "https://www.mediaworld.it/it/product/_friggitrice-ad-aria-ninja-airfryer-flexdrawer-104l-364256.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "mw-roborock-qrevo-5ae",
    "nome": "Roborock Qrevo 5AE",
    "negozio": "MediaWorld",
    "categoria": "Pulizia casa",
-   "url": "https://www.mediaworld.it/it/product/_roborock-qrevo-5ae-aspirapolvere-robot-428630.html"
+   "url": "https://www.mediaworld.it/it/product/_roborock-qrevo-5ae-aspirapolvere-robot-428630.html",
+   "attivo": false,
+   "nota": "In pausa: MediaWorld blocca i server di GitHub (HTTP 403). Valutare il feed prodotti dell affiliazione Awin."
   },
   {
    "id": "eu-iphone-17-pro-max-256",
