@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScontoVero</title>
+<meta name="description" content="Lo sconto è vero o gonfiato? Confrontiamo ogni offerta con il prezzo più basso dei 30 giorni precedenti, come prevede la Direttiva Omnibus.">
+<meta property="og:title" content="ScontoVero – lo sconto è vero o gonfiato?">
+<meta property="og:description" content="Storico prezzi e verifica degli sconti secondo la regola dei 30 giorni.">
+<!-- Indirizzo dei dati aggiornati ogni giorno su GitHub. Vuoto = usa data/index.json pubblicato con il sito.
+     Esempio: https://raw.githubusercontent.com/NOME-UTENTE/scontovero/main/data/index.json -->
+<meta name="sv-dati" content="">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ScontoVero">
+<meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23257de0'/%3E%3Cpath d='M18 33l9 9 19-20' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f6f4; --surface:#ffffff; --surface-2:#f0f0ed; --border:#e2e2de;
+  --text:#191919; --text-2:#5f5f5f; --text-3:#8a8a8a;
+  --accent:#257de0; --accent-ink:#1a63b8;
+  --series-1:#257de0; --series-2:#f47230;
+  --grid:#ececea; --band:rgba(37,125,224,.08);
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --neutral:#8a8a8a;
+  --good-bg:#e9f7ec; --warning-bg:#fff6e0; --serious-bg:#fdeee6; --critical-bg:#fcebeb; --neutral-bg:#efefec;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111111; --surface:#191919; --surface-2:#222222; --border:#2e2e2e;
+    --text:#efefef; --text-2:#a8a8a8; --text-3:#7c7c7c;
+    --accent:#338ced; --accent-ink:#6aaaf2;
+    --series-1:#338ced; --series-2:#e76624;
+    --grid:#262626; --band:rgba(51,140,237,.12);
+    --good-bg:#12291a; --warning-bg:#2d2610; --serious-bg:#2e1d14; --critical-bg:#301617; --neutral-bg:#242424;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111111; --surface:#191919; --surface-2:#222222; --border:#2e2e2e;
+  --text:#efefef; --text-2:#a8a8a8; --text-3:#7c7c7c;
+  --accent:#338ced; --accent-ink:#6aaaf2;
+  --series-1:#338ced; --series-2:#e76624;
+  --grid:#262626; --band:rgba(51,140,237,.12);
+  --good-bg:#12291a; --warning-bg:#2d2610; --serious-bg:#2e1d14; --critical-bg:#301617; --neutral-bg:#242424;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;color:var(--text)}
+.logo svg{width:28px;height:28px}
+nav.top a{color:var(--text-2);text-decoration:none;font-size:14px;margin-left:16px}
+nav.top a:hover{color:var(--text)}
+@media (max-width:560px){nav.top a.hide-s{display:none}}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;max-width:760px}
+.hero p{color:var(--text-2);max-width:640px;margin:0;font-size:17px}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--text-2);background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:4px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.dot.off{background:var(--neutral)}
+.ad{margin:20px 0;border:1px dashed var(--border);border-radius:10px;color:var(--text-3);font-size:12px;text-align:center;padding:18px 8px;background:var(--surface)}
+section{margin:28px 0}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
+.sub{color:var(--text-2);margin:0 0 16px;font-size:15px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:99px;padding:6px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip .c{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+.search{flex:1 1 220px;max-width:320px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.card .shop{font-size:12px;color:var(--text-3);text-transform:uppercase;letter-spacing:.04em}
+.card .name{font-weight:600;margin:4px 0 10px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .prices{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.card .now{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .was{color:var(--text-3);text-decoration:line-through;font-size:14px}
+.card .claim{font-size:13px;color:var(--text-2);margin-top:8px}
+.empty{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:24px;text-align:center;color:var(--text-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px 4px 8px;border-radius:99px;color:var(--text)}
+.badge svg{width:16px;height:16px;flex:none}
+.b-good{background:var(--good-bg)} .b-good svg{color:var(--good)}
+.b-warning{background:var(--warning-bg)} .b-warning svg{color:var(--warning)}
+.b-serious{background:var(--serious-bg)} .b-serious svg{color:var(--serious)}
+.b-critical{background:var(--critical-bg)} .b-critical svg{color:var(--critical)}
+.b-neutral{background:var(--neutral-bg)} .b-neutral svg{color:var(--neutral)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.detail-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.detail-head h3{margin:0;font-size:20px;line-height:1.25}
+.detail-head .shop{color:var(--text-3);font-size:13px}
+.verdict{border-radius:12px;padding:14px 16px;margin:8px 0 16px;display:flex;gap:12px;align-items:flex-start}
+.verdict svg{width:22px;height:22px;flex:none;margin-top:2px}
+.verdict strong{display:block;font-size:17px}
+.verdict p{margin:2px 0 0;color:var(--text-2);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.stat .k{font-size:12px;color:var(--text-2)}
+.stat .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat .n{font-size:12px;color:var(--text-3)}
+.chart-wrap{position:relative}
+.chart-title{font-size:14px;font-weight:600;margin:0 0 2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text-2);margin:4px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:18px;height:0;border-top:2px solid}
+.sw.dash{border-top-style:dashed}
+.sw.band{height:10px;border:0;background:var(--band);border-radius:2px}
+svg.chart{display:block;width:100%;height:300px;touch-action:pan-y}
+svg.chart text{font-size:11px;fill:var(--text-2);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.12);white-space:nowrap;opacity:0;transition:opacity .1s}
+.tip b{font-variant-numeric:tabular-nums}
+.meta{font-size:13px;color:var(--text-3);margin-top:10px}
+details{margin-top:12px;font-size:14px}
+details summary{cursor:pointer;color:var(--text-2)}
+table{border-collapse:collapse;width:100%;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--text-2);font-weight:500}
+.tbl-scroll{max-height:240px;overflow:auto}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{font:inherit;font-size:14px;font-weight:600;border-radius:10px;padding:10px 14px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{filter:brightness(1.05)}
+form .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){form .row{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--text-2);margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px}
+textarea.plain{font-family:inherit;font-size:16px;min-height:90px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.hint{font-size:12px;color:var(--text-3);margin-top:4px}
+.field{margin-bottom:12px}
+.err{color:var(--critical);font-size:14px;margin-top:8px}
+.ok{color:var(--text);font-size:14px;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:720px){.how{grid-template-columns:1fr}}
+.how .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.how .num{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:8px}
+.how h4{margin:0 0 4px;font-size:16px}
+.how p{margin:0;color:var(--text-2);font-size:14px}
+.demo-note{font-size:13px;color:var(--text-2);background:var(--warning-bg);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0 40px;color:var(--text-3);font-size:13px}
+footer p{margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="var(--accent)"/><path d="M18 33l9 9 19-20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      ScontoVero
+    </a>
+    <nav class="top">
+      <a href="#offerte" class="hide-s">Offerte</a>
+      <a href="#verifica">Verifica</a>
+      <a href="#come-funziona" class="hide-s">Come funziona</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Lo sconto è vero o è gonfiato?</h1>
+    <p>Per legge lo sconto va calcolato sul <strong>prezzo più basso dei 30 giorni prima della promozione</strong>. Seguiamo i prezzi ogni giorno e ti diciamo quanto risparmi davvero.</p>
+    <div class="status" id="status"><span class="dot off"></span><span>Caricamento dati…</span></div>
+  </div>
+
+  <div class="ad" role="complementary" aria-label="Spazio pubblicitario">Spazio pubblicitario</div>
+
+  <section id="offerte">
+    <h2>Prodotti monitorati</h2>
+    <p class="sub">Tocca un prodotto per vedere lo storico prezzi e il verdetto.</p>
+    <div class="toolbar" id="toolbar">
+      <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+      <input class="search" id="search" type="search" placeholder="Cerca prodotto o negozio" aria-label="Cerca prodotto o negozio">
+    </div>
+    <div class="grid" id="cards"></div>
+    <div class="empty hidden" id="empty"></div>
+  </section>
+
+  <section id="dettaglio" aria-live="polite">
+    <div class="panel hidden" id="detail"></div>
+  </section>
+
+  <section id="esempi">
+    <details id="demo-box">
+      <summary><strong>Esempi dimostrativi</strong>: i casi tipici di sconto finto e gonfiato</summary>
+      <div class="demo-note" style="margin-top:12px">⚠️ Prodotti e negozi inventati, servono solo a mostrare come funziona il controllo.</div>
+      <div class="grid" id="demo-cards"></div>
+    </details>
+  </section>
+
+  <div class="ad" role="complementary" aria-label="Spazio pubblicitario">Spazio pubblicitario</div>
+
+  <section id="verifica">
+    <h2>Verifica un'offerta</h2>
+    <p class="sub">Hai uno storico prezzi? Incollalo qui (anche solo le date in cui il prezzo è cambiato) e controlla lo sconto.</p>
+    <form class="panel" id="form" novalidate>
+      <div class="field">
+        <label for="f-name">Nome prodotto (facoltativo)</label>
+        <input id="f-name" placeholder="Es. Cuffie Bluetooth XYZ">
+      </div>
+      <div class="field">
+        <label for="f-hist">Storico prezzi: una riga per cambio prezzo, nel formato <code>AAAA-MM-GG;prezzo</code></label>
+        <textarea id="f-hist" spellcheck="false"></textarea>
+        <div class="hint">Ogni prezzo vale dalla sua data fino al cambio successivo. Va bene anche la virgola decimale (es. 79,90).</div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-now">Prezzo in offerta (€)</label>
+          <input id="f-now" inputmode="decimal" placeholder="Es. 79,90">
+          <div class="hint">Vuoto = ultimo prezzo dello storico</div>
+        </div>
+        <div class="field">
+          <label for="f-was">Prezzo barrato mostrato (€)</label>
+          <input id="f-was" inputmode="decimal" placeholder="Es. 119,90">
+          <div class="hint">Oppure lo sconto % qui accanto</div>
+        </div>
+        <div class="field">
+          <label for="f-pct">Sconto dichiarato (%)</label>
+          <input id="f-pct" inputmode="decimal" placeholder="Es. 33">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="f-start">Inizio promozione</label>
+          <input id="f-start" type="date">
+          <div class="hint">Vuoto = calcolata dallo storico</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="submit">Verifica lo sconto</button>
+        <button class="btn" type="button" id="f-example">Carica un esempio</button>
+      </div>
+      <div class="err" id="f-err" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="segnala">
+    <h2>Segnala un prodotto</h2>
+    <p class="sub">Vuoi che seguiamo un prodotto? Incolla il link alla pagina del negozio. Se sei un negozio e vuoi scriverci, usa lo stesso modulo.</p>
+    <form class="panel" id="suggest" name="segnalazioni" method="POST" data-netlify="true" netlify-honeypot="campo-bot">
+      <input type="hidden" name="form-name" value="segnalazioni">
+      <p class="hidden"><label>Non compilare <input name="campo-bot"></label></p>
+      <div class="row">
+        <div class="field">
+          <label for="s-tipo">Tipo</label>
+          <select id="s-tipo" name="tipo"><option>Prodotto da monitorare</option><option>Segnalazione di un errore</option><option>Sono un negozio</option></select>
+        </div>
+        <div class="field" style="grid-column:span 2">
+          <label for="s-url">Link alla pagina prodotto</label>
+          <input id="s-url" name="url" type="url" inputmode="url" placeholder="https://…">
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-msg">Messaggio (facoltativo)</label>
+        <textarea id="s-msg" name="messaggio" class="plain"></textarea>
+        <div class="hint">Non inserire dati personali. Non raccogliamo email né altri dati di contatto.</div>
+      </div>
+      <button class="btn primary" type="submit">Invia</button>
+      <div id="s-out" role="status"></div>
+    </form>
+  </section>
+
+  <section id="come-funziona">
+    <h2>Come funziona</h2>
+    <p class="sub">La regola è quella della Direttiva UE 2019/2161 ("Omnibus"), recepita in Italia con l'art. 17-bis del Codice del Consumo.</p>
+    <div class="how">
+      <div class="step"><div class="num">1</div><h4>Leggiamo i prezzi ogni giorno</h4><p>Ogni mattina registriamo il prezzo pubblico dei prodotti monitorati.</p></div>
+      <div class="step"><div class="num">2</div><h4>Guardiamo i 30 giorni prima della promo</h4><p>Il prezzo più basso di quel periodo è l'unico riferimento valido per calcolare lo sconto.</p></div>
+      <div class="step"><div class="num">3</div><h4>Confrontiamo con quanto dichiarato</h4><p>Se il prezzo barrato è più alto di quel minimo, lo sconto mostrato è gonfiato.</p></div>
+    </div>
+    <details>
+      <summary>Casi particolari e limiti</summary>
+      <ul>
+        <li><strong>Rialzo prima della promo:</strong> il prezzo viene alzato nelle settimane prima e poi "scontato" fino al livello di partenza.</li>
+        <li><strong>Storico in costruzione:</strong> servono almeno 30 giorni di letture prima dell'inizio di una promo per dare un verdetto.</li>
+        <li><strong>Prezzo barrato:</strong> lo rileviamo solo quando il negozio lo pubblica nei dati della pagina; altrimenti indichiamo solo il ribasso reale.</li>
+        <li><strong>Sconti progressivi:</strong> se una promo prosegue con ribassi successivi, il riferimento resta il minimo dei 30 giorni prima del <em>primo</em> ribasso. Il calcolo automatico considera l'ultimo ribasso: nel modulo di verifica si può indicare a mano la data di inizio.</li>
+      </ul>
+      <p>Le informazioni sono indicative e non costituiscono consulenza legale. Il prezzo valido è sempre quello mostrato dal negozio al momento dell'acquisto.</p>
+    </details>
+    <details id="bot">
+      <summary>Il nostro lettore automatico (ScontoVeroBot)</summary>
+      <p>Leggiamo una volta al giorno solo le pagine prodotto pubbliche indicate, rispettando il file robots.txt di ogni sito e con pause di alcuni secondi tra una richiesta e l'altra. Registriamo solo prezzo, prezzo barrato e disponibilità. Per escludere il proprio sito basta aggiungere <code>User-agent: ScontoVeroBot</code> / <code>Disallow: /</code> al robots.txt, oppure scriverci con il modulo "Segnala".</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>ScontoVero · non affiliato con i negozi citati · i marchi appartengono ai rispettivi titolari.</p>
+    <p>Privacy: questo sito non usa cookie né strumenti di tracciamento. I messaggi inviati con il modulo "Segnala" sono conservati solo per gestire la richiesta.</p>
+  </div>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const DAY=864e5;
+const TODAY=new Date(); TODAY.setHours(0,0,0,0);
+
+// ---------- helpers ----------
+const iso=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+const parseISO=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(s||"").trim());if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return isNaN(d)?null:d;};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);x.setHours(0,0,0,0);return x;};
+const eur=v=>v==null||isNaN(v)?"—":v.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const pct=v=>v==null||isNaN(v)?"—":(v>0?"-":"")+Math.abs(v*100).toLocaleString("it-IT",{maximumFractionDigits:1})+"%";
+const pa=v=>pct(v).replace("-","");
+const dFmt=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"});
+const dFmtL=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"});
+const num=s=>{if(s==null)return NaN;s=String(s).trim().replace(/€/g,"").replace(/\s/g,"");if(!s)return NaN;if(s.includes(","))s=s.replace(/\./g,"").replace(",",".");return parseFloat(s);};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+// Serie giornaliera a partire da cambi di prezzo [{date,price}], fino a "end" (il prezzo resta valido fino al cambio successivo)
+function dailyFromChanges(changes,end){
+  const h=[...changes].sort((a,b)=>a.date-b.date); const out=[]; let i=0;
+  for(let d=new Date(h[0].date); d<=end; d=addDays(d,1)){ while(i+1<h.length&&h[i+1].date<=d)i++; out.push({date:new Date(d),price:h[i].price}); }
+  return out;
+}
+
+// ---------- analisi (regola Omnibus) ----------
+function analyze(series,was,opts={}){
+  const out={series,was:was||null,start:null,winFrom:null,ref:null,covered:false,realPct:null,claimedPct:null,raise:false};
+  if(!series.length){ out.verdict={level:"neutral",title:"In attesa",text:"Il prezzo di questo prodotto non è ancora stato letto."}; return out; }
+  const now=opts.now!=null&&!isNaN(opts.now)?opts.now:series[series.length-1].price; out.now=now;
+  if((!out.was)&&opts.claimedPct>0) out.was=now/(1-opts.claimedPct/100);
+  out.claimedPct=out.was?(out.was-now)/out.was:null;
+  const claimsDiscount=out.was&&out.was>now*1.01;
+  let start=opts.start||null;
+  if(!start){ let k=series.length-1; while(k>0&&Math.abs(series[k-1].price-now)<0.005)k--; start=k>0?series[k].date:null; }
+  const first=series[0].date, days=series.length;
+
+  if(!start){ // prezzo mai cambiato nello storico
+    out.stableDays=days;
+    if(claimsDiscount){
+      if(days>=31){ out.covered=true; out.ref=now; out.realPct=0;
+        out.verdict={level:"critical",title:"Sconto finto",text:`Il prezzo è fermo a ${eur(now)} da almeno ${days} giorni: lo sconto del ${pa(out.claimedPct)} mostrato non corrisponde a nessun ribasso.`}; }
+      else out.verdict={level:"warning",title:"Storico in costruzione",text:`Viene mostrato uno sconto del ${pa(out.claimedPct)}, ma seguiamo questo prodotto solo da ${days} giorni. Verdetto disponibile dal ${dFmtL(addDays(first,30))}.`};
+    } else out.verdict={level:"neutral",title:"Nessuno sconto",text:`Prezzo stabile a ${eur(now)} da ${days} giorn${days===1?"o":"i"} di rilevazione.`};
+    return out;
+  }
+  out.start=start; out.winFrom=addDays(start,-30);
+  const win=series.filter(s=>s.date>=out.winFrom&&s.date<start);
+  out.covered=first<=out.winFrom;
+  out.ref=win.length?Math.min(...win.map(s=>s.price)):null;
+  out.realPct=out.ref?(out.ref-now)/out.ref:null;
+  const pre=series.filter(s=>s.date>=addDays(start,-45)&&s.date<start);
+  out.raise=pre.length>1&&Math.max(...pre.map(s=>s.price))>=pre[0].price*1.10&&pre[0].price<=now*1.02;
+
+  let v;
+  if(!out.covered){
+    v={level:"warning",title:"Storico in costruzione",text:`La promo è iniziata il ${dFmtL(start)}, ma lo storico parte dal ${dFmtL(first)}: servono i 30 giorni precedenti per un verdetto${opts.demo?". Se il prodotto è nuovo la regola dei 30 giorni non si applica":""}.`};
+  } else if(out.realPct<=0.005){
+    v=claimsDiscount
+      ?{level:"critical",title:"Sconto finto",text:`Nei 30 giorni prima della promo il prodotto costava già ${eur(out.ref)}. Il risparmio reale è zero, anche se viene mostrato uno sconto del ${pa(out.claimedPct)}.`}
+      :{level:"neutral",title:"Nessuno sconto",text:`Il prezzo attuale non è inferiore al minimo dei 30 giorni precedenti (${eur(out.ref)}).`};
+  } else if(out.was&&out.was>out.ref*1.01){
+    v={level:"serious",title:"Sconto gonfiato",text:`Lo sconto mostrato è del ${pa(out.claimedPct)}, ma rispetto al prezzo minimo dei 30 giorni precedenti (${eur(out.ref)}) quello reale è del ${pa(out.realPct)}.`};
+  } else if(out.was){
+    v={level:"good",title:"Sconto vero",text:`Il prezzo è davvero sceso rispetto al minimo dei 30 giorni precedenti (${eur(out.ref)}). Risparmio reale: ${pa(out.realPct)} (${eur(out.ref-now)}).`};
+  } else {
+    v={level:"good",title:"Prezzo sceso",text:`Il prezzo è sceso del ${pa(out.realPct)} rispetto al minimo dei 30 giorni precedenti (${eur(out.ref)}). Il negozio non pubblica un prezzo barrato nei dati della pagina.`};
+  }
+  if(out.raise&&out.covered) v.text+=" Attenzione: il prezzo è stato alzato nelle settimane prima della promozione.";
+  out.verdict=v; return out;
+}
+
+// ---------- icone e badge ----------
+const ICONS={
+  good:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6"/></svg>',
+  warning:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6" stroke="#191919" stroke-width="2.6"/><circle cx="12" cy="16.8" r="1.4" fill="#191919"/></svg>',
+  serious:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5L22 20.5H2z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v5" stroke="#191919" stroke-width="2.4"/><circle cx="12" cy="17.2" r="1.3" fill="#191919"/></svg>',
+  critical:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.6"/></svg>',
+  neutral:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12h9" stroke="#fff" stroke-width="2.6"/></svg>'
+};
+const badge=v=>`<span class="badge b-${v.level}">${ICONS[v.level]}${esc(v.title)}</span>`;
+const ORDER={critical:0,serious:1,good:2,warning:3,neutral:4};
+
+// ---------- dati demo (inventati) ----------
+function mkDemo(id,name,shop,changes,was){
+  const ch=changes.map(([ago,p])=>({date:addDays(TODAY,-ago),price:p}));
+  const series=dailyFromChanges(ch,TODAY);
+  return {id:"demo-"+id,name,shop,demo:true,series,was,a:analyze(series,was,{demo:true}),table:ch};
+}
+const DEMO=[
+  mkDemo("cuffie","Cuffie wireless con cancellazione del rumore","Negozio A",[[120,89.90],[61,92.90],[54,89.90],[6,69.90]],89.90),
+  mkDemo("friggitrice","Friggitrice ad aria 5,5 L","Negozio B",[[120,79.90],[34,119.90],[6,79.90]],119.90),
+  mkDemo("smartwatch","Smartwatch sportivo GPS","Negozio C",[[120,149.00]],249.00),
+  mkDemo("robot","Robot aspirapolvere con mappatura","Negozio A",[[120,299.00],[80,289.00],[70,299.00],[6,249.00]],349.00),
+  mkDemo("tv","TV 55 pollici 4K","Negozio B",[[120,499.00],[20,459.00],[6,429.00]],499.00),
+  mkDemo("caffe","Macchina da caffè automatica","Negozio C",[[20,399.00],[6,329.00]],399.00)
+];
+
+// ---------- dati reali ----------
+let REAL=[]; let filter="tutti"; let query=""; let selected=null;
+function fromRecord(r,endDay){
+  const pts=(r.punti||[]).filter(x=>x&&x.d&&x.p>0).map(x=>({date:parseISO(x.d),price:+x.p,was:x.b?+x.b:null,disp:x.disp||null})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
+  const end=endDay&&pts.length&&endDay>pts[pts.length-1].date?endDay:(pts.length?pts[pts.length-1].date:null);
+  const series=pts.length?dailyFromChanges(pts,end):[];
+  const last=pts[pts.length-1];
+  const was=last&&last.was?last.was:null;
+  return {id:r.id,name:r.nome||r.id,shop:r.negozio||"",url:r.url,cat:r.categoria,series,was,a:analyze(series,was),table:pts,lastTry:r.ultimoTentativo||null,disp:last?last.disp:null,lastRead:last?last.date:null};
+}
+
+async function load(){
+  try{
+    const src=(document.querySelector('meta[name="sv-dati"]')||{}).content||"data/index.json";
+    const res=await fetch(src,{cache:"no-cache"});
+    if(!res.ok) throw new Error(res.status);
+    const j=await res.json();
+    const endDay=parseISO(j.giorno);
+    REAL=(j.prodotti||[]).map(r=>fromRecord(r,endDay)).filter(p=>p.series.length); // i prodotti mai letti restano solo in data/stato.json
+    const when=j.aggiornato?new Date(j.aggiornato):null;
+    const fresh=when&&(Date.now()-when)<36*3600e3;
+    $("status").innerHTML=when
+      ?`<span class="dot ${fresh?"":"off"}"></span><span>Aggiornato ${when.toLocaleDateString("it-IT",{day:"numeric",month:"long"})} alle ${when.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})} · ${REAL.length} prodott${REAL.length===1?"o":"i"}</span>`
+      :`<span class="dot off"></span><span>Prima lettura dei prezzi in arrivo</span>`;
+  }catch(e){
+    REAL=[];
+    $("status").innerHTML=`<span class="dot off"></span><span>Dati non disponibili${location.protocol==="file:"?" (apri il sito da Netlify o da un server locale)":""}</span>`;
+  }
+  render();
+  const m=/#p=([\w-]+)/.exec(location.hash);
+  const pick=m&&[...REAL,...DEMO].find(p=>p.id===m[1]);
+  if(pick){ if(pick.demo)$("demo-box").open=true; select(pick,false); }
+  else if(!REAL.length){ $("demo-box").open=true; select(DEMO[1],false); }
+}
+
+// ---------- elenco ----------
+function cardHTML(p){
+  const a=p.a;
+  return `<button class="card" data-id="${esc(p.id)}" aria-pressed="${selected&&selected.id===p.id}">
+    <div class="shop">${esc(p.shop)}</div>
+    <div class="name">${esc(p.name)}</div>
+    <div class="prices"><span class="now">${eur(a.now)}</span>${a.was&&a.was>a.now?`<span class="was">${eur(a.was)}</span>`:""}</div>
+    ${badge(a.verdict)}
+    <div class="claim">${a.claimedPct>0.005?`Dichiarato ${pct(a.claimedPct)} · `:""}${a.covered&&a.realPct!=null?`reale ${pct(Math.max(0,a.realPct))}`:a.series.length?`${a.series.length} giorni di storico`:"in attesa di lettura"}</div>
+  </button>`;
+}
+const FILTERS=[["tutti","Tutti",()=>true],["critical","Sconti finti",p=>p.a.verdict.level==="critical"],["serious","Gonfiati",p=>p.a.verdict.level==="serious"],["good","Veri",p=>p.a.verdict.level==="good"],["warning","In costruzione",p=>p.a.verdict.level==="warning"]];
+function render(){
+  const chips=$("chips");
+  chips.innerHTML=FILTERS.map(([k,l,f])=>{const c=REAL.filter(f).length;return (k==="tutti"||c)?`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}<span class="c">${c}</span></button>`:"";}).join("");
+  $("toolbar").classList.toggle("hidden",!REAL.length);
+  const f=FILTERS.find(x=>x[0]===filter)[2];
+  const q=query.toLowerCase();
+  const list=REAL.filter(f).filter(p=>!q||(p.name+" "+p.shop+" "+(p.cat||"")).toLowerCase().includes(q))
+    .sort((a,b)=>ORDER[a.a.verdict.level]-ORDER[b.a.verdict.level]||(b.a.realPct||0)-(a.a.realPct||0)||a.name.localeCompare(b.name));
+  $("cards").innerHTML=list.map(cardHTML).join("");
+  const empty=$("empty");
+  if(!REAL.length){ empty.innerHTML="Non ci sono ancora prodotti monitorati. Nel frattempo guarda gli esempi qui sotto o verifica un'offerta con il modulo."; empty.classList.remove("hidden"); }
+  else if(!list.length){ empty.textContent="Nessun prodotto corrisponde alla ricerca."; empty.classList.remove("hidden"); }
+  else empty.classList.add("hidden");
+  $("demo-cards").innerHTML=DEMO.map(cardHTML).join("");
+}
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;render();});
+$("search").addEventListener("input",e=>{query=e.target.value.trim();render();});
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".card"); if(!c)return;
+  const p=[...REAL,...DEMO].find(x=>x.id===c.dataset.id); if(p) select(p,true);
+});
+
+function select(p,scroll){
+  selected=p; render(); renderDetail(p);
+  history.replaceState(null,"","#p="+p.id);
+  if(scroll) $("dettaglio").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// ---------- dettaglio ----------
+function renderDetail(p){
+  const a=p.a, v=a.verdict, el=$("detail"); el.classList.remove("hidden");
+  const tryInfo=p.lastTry&&!p.lastTry.ok?`Ultima lettura non riuscita (${esc(p.lastTry.data)}): ${esc(p.lastTry.errore||"errore")}. `:"";
+  el.innerHTML=`
+    <div class="detail-head">
+      <div><div class="shop">${esc(p.shop||"Verifica personale")}${p.cat?" · "+esc(p.cat):""}</div><h3>${esc(p.name||"Prodotto")}</h3></div>
+      ${badge(v)}
+    </div>
+    <div class="verdict b-${v.level}">${ICONS[v.level]}<div><strong>${esc(v.title)}</strong><p>${esc(v.text)}</p></div></div>
+    ${a.series.length?`
+    <div class="stats">
+      <div class="stat"><div class="k">Prezzo attuale</div><div class="v">${eur(a.now)}</div><div class="n">${a.start?"dal "+dFmt(a.start):"stabile"}</div></div>
+      <div class="stat"><div class="k">Prezzo barrato mostrato</div><div class="v">${a.was?eur(a.was):"—"}</div><div class="n">${a.claimedPct>0.005?"sconto dichiarato "+pct(a.claimedPct):"non pubblicato"}</div></div>
+      <div class="stat"><div class="k">Minimo 30 gg prima</div><div class="v">${a.covered&&a.ref!=null?eur(a.ref):"n.d."}</div><div class="n">riferimento di legge</div></div>
+      <div class="stat"><div class="k">Sconto reale</div><div class="v">${a.covered&&a.realPct!=null?pct(Math.max(0,a.realPct)):"n.d."}</div><div class="n">${a.covered&&a.realPct>0.005?"risparmi "+eur(a.ref-a.now):a.covered?"nessun risparmio":"storico insufficiente"}</div></div>
+    </div>
+    <p class="chart-title">Storico prezzi</p>
+    <div class="legend">
+      <span><i class="sw" style="border-color:var(--series-1)"></i>Prezzo</span>
+      ${a.start?`<span><i class="sw band"></i>30 giorni prima della promo</span>`:""}
+      ${a.covered&&a.ref!=null?`<span><i class="sw dash" style="border-color:var(--text-2)"></i>Minimo 30 gg</span>`:""}
+      ${a.was?`<span><i class="sw dash" style="border-color:var(--series-2)"></i>Prezzo barrato</span>`:""}
+    </div>
+    <div class="chart-wrap"><svg class="chart" id="chart" role="img" aria-label="Grafico dello storico prezzi"></svg><div class="tip" id="tip"></div></div>
+    <details><summary>Vedi i dati in tabella</summary><div class="tbl-scroll"><table><thead><tr><th>${p.demo||p.custom?"Dal":"Data"}</th><th>Prezzo</th>${p.demo||p.custom?"":"<th>Barrato</th>"}</tr></thead><tbody>
+      ${[...p.table].sort((x,y)=>y.date-x.date).map(h=>`<tr><td>${dFmtL(h.date)}</td><td>${eur(h.price)}</td>${p.demo||p.custom?"":`<td>${h.was?eur(h.was):"—"}</td>`}</tr>`).join("")}
+    </tbody></table></div></details>`:""}
+    <p class="meta">${tryInfo}${p.lastRead?`Ultimo prezzo letto il ${dFmtL(p.lastRead)}. `:""}${p.disp?"Disponibilità: "+esc(p.disp)+". ":""}${p.demo?"Dati dimostrativi.":""}</p>
+    <div class="actions">
+      ${p.url?`<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="nofollow noopener sponsored">Vai al negozio</a>`:""}
+      <button class="btn" type="button" id="share">Condividi</button>
+    </div>`;
+  if(a.series.length) drawChart(a);
+  $("share").onclick=()=>{
+    const url=location.href;
+    if(navigator.share) navigator.share({title:"ScontoVero",text:`${p.name}: ${v.title}`,url}).catch(()=>{});
+    else if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast("Link copiato")).catch(()=>toast("Copia non riuscita"));
+  };
+}
+
+// ---------- grafico ----------
+let lastA=null;
+function drawChart(a){
+  lastA=a;
+  const svg=$("chart"); if(!svg)return;
+  const W=svg.clientWidth||600,H=300,m={t:16,r:12,b:28,l:54};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const s=a.series, t0=+s[0].date, t1=+s[s.length-1].date;
+  const vals=s.map(x=>x.price).concat([a.covered?a.ref:null,a.was].filter(v=>v!=null));
+  let lo=Math.min(...vals),hi=Math.max(...vals); const pad=(hi-lo)*0.12||hi*0.05; lo=Math.max(0,lo-pad); hi=hi+pad;
+  const x=t=>m.l+(t1===t0?iw/2:(t-t0)/(t1-t0)*iw), y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+  const step=niceStep((hi-lo)/4); const yt=[]; for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step) yt.push(v);
+  const nX=Math.max(1,Math.min(W<480?3:6,s.length-1)); const xt=[]; for(let i=0;i<=nX;i++) xt.push(t0+(t1-t0)*i/nX);
+  let d=""; s.forEach((p,i)=>{const X=x(+p.date),Y=y(p.price); d+=i===0?`M${X},${Y}`:`H${X}V${Y}`;}); d+=`H${x(t1)}`;
+  const dec=step<1?2:0;
+  let o=`<g>${yt.map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v.toLocaleString("it-IT",{maximumFractionDigits:dec})} €</text>`).join("")}</g>`;
+  o+=xt.map((t,i)=>`<text x="${x(t)}" y="${H-8}" text-anchor="${i===0?"start":i===xt.length-1?"end":"middle"}">${dFmt(new Date(t))}</text>`).join("");
+  if(a.start){
+    const bx0=Math.max(m.l,x(+a.winFrom)), bx1=x(+a.start);
+    if(bx1>bx0) o+=`<rect x="${bx0}" y="${m.t}" width="${bx1-bx0}" height="${ih}" fill="var(--band)"/><text x="${(bx0+bx1)/2}" y="${m.t+ih-6}" text-anchor="middle">30 gg</text>`;
+    o+=`<line x1="${bx1}" x2="${bx1}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--text-3)"/>`;
+  }
+  if(a.was) o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(a.was)}" y2="${y(a.was)}" stroke="var(--series-2)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W-m.r}" y="${y(a.was)-6}" text-anchor="end" style="fill:var(--text)">barrato ${eur(a.was)}</text>`;
+  if(a.covered&&a.ref!=null&&a.start){const ly=y(a.ref); const close=a.was&&Math.abs(y(a.was)-ly)<16; o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ly}" y2="${ly}" stroke="var(--text-2)" stroke-width="2" stroke-dasharray="2 4"/><text x="${m.l+4}" y="${close?ly+16:ly-6}" style="fill:var(--text)">min 30 gg ${eur(a.ref)}</text>`;}
+  o+=`<path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>`;
+  o+=`<circle cx="${x(t1)}" cy="${y(s[s.length-1].price)}" r="5" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/>`;
+  o+=`<g id="hover" style="display:none"><line id="hl" y1="${m.t}" y2="${m.t+ih}" stroke="var(--text-3)"/><circle id="hc" r="5" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/></g>`;
+  o+=`<rect id="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=o;
+  const tip=$("tip"),hover=svg.querySelector("#hover"),hl=svg.querySelector("#hl"),hc=svg.querySelector("#hc");
+  const move=ev=>{
+    const r=svg.getBoundingClientRect(); const cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+    const t=t0+(Math.min(Math.max(cx,m.l),m.l+iw)-m.l)/iw*(t1-t0||1);
+    const i=Math.min(s.length-1,Math.max(0,Math.round((t-t0)/DAY)));
+    const pt=s[i],X=x(+pt.date),Y=y(pt.price);
+    hover.style.display=""; hl.setAttribute("x1",X); hl.setAttribute("x2",X); hc.setAttribute("cx",X); hc.setAttribute("cy",Y);
+    tip.innerHTML=`${dFmtL(pt.date)}<br><b>${eur(pt.price)}</b>`; tip.style.opacity=1;
+    const tw=tip.offsetWidth; tip.style.left=Math.min(Math.max(0,X-tw/2),W-tw)+"px"; tip.style.top=Math.max(0,Y-56)+"px";
+  };
+  const leave=()=>{hover.style.display="none";tip.style.opacity=0;};
+  const hit=svg.querySelector("#hit");
+  hit.addEventListener("mousemove",move); hit.addEventListener("mouseleave",leave);
+  hit.addEventListener("touchstart",move,{passive:true}); hit.addEventListener("touchmove",move,{passive:true}); hit.addEventListener("touchend",leave);
+}
+function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw||1)));const n=raw/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p;}
+let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>lastA&&$("chart")&&drawChart(lastA),120);});
+
+// ---------- verifica manuale ----------
+$("f-example").onclick=()=>{
+  const f=DEMO[1];
+  $("f-name").value="Esempio: "+f.name;
+  $("f-hist").value=f.table.map(h=>iso(h.date)+";"+h.price.toFixed(2).replace(".",",")).join("\n");
+  $("f-now").value=""; $("f-was").value="119,90"; $("f-pct").value=""; $("f-start").value=""; $("f-err").textContent="";
+};
+$("form").addEventListener("submit",e=>{
+  e.preventDefault(); $("f-err").textContent="";
+  const lines=$("f-hist").value.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  const ch=[],bad=[];
+  lines.forEach((l,i)=>{const [ds,ps]=l.split(/[;\t]/);const d=parseISO(ds),pr=num(ps);if(!d||!(pr>0))bad.push(i+1);else ch.push({date:d,price:pr});});
+  if(bad.length){$("f-err").textContent=`Righe non valide: ${bad.join(", ")}. Usa il formato AAAA-MM-GG;prezzo.`;return;}
+  if(!ch.length){$("f-err").textContent="Inserisci almeno una riga di storico.";return;}
+  const now=num($("f-now").value),was=num($("f-was").value),pc=num($("f-pct").value);
+  if(!isNaN(now)&&!(now>0)){$("f-err").textContent="Il prezzo in offerta non è valido.";return;}
+  const start=$("f-start").value?parseISO($("f-start").value):null;
+  ch.sort((a,b)=>a.date-b.date);
+  const lastD=ch[ch.length-1].date, end=lastD>TODAY?lastD:TODAY;
+  // se il prezzo in offerta è diverso dall'ultimo dello storico, vale da oggi
+  if(!isNaN(now)&&!start&&Math.abs(ch[ch.length-1].price-now)>0.005){ if(+lastD>=+end) ch.pop(); ch.push({date:end,price:now}); }
+  const series=dailyFromChanges(ch,end);
+  const p={id:"verifica",custom:true,name:$("f-name").value.trim()||"La tua verifica",shop:"Verifica personale",series,table:ch,
+    a:analyze(series,isNaN(was)?null:was,{now:isNaN(now)?null:now,claimedPct:isNaN(pc)?null:pc,start,demo:true})};
+  selected=p; render(); renderDetail(p); history.replaceState(null,"","#verifica");
+  $("dettaglio").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+// ---------- segnalazioni (Netlify Forms) ----------
+$("suggest").addEventListener("submit",async e=>{
+  e.preventDefault(); const out=$("s-out"); out.className=""; out.textContent="";
+  const fd=new FormData(e.target);
+  if(!String(fd.get("url")||"").trim()&&!String(fd.get("messaggio")||"").trim()){out.className="err";out.textContent="Inserisci un link o un messaggio.";return;}
+  try{
+    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
+    if(!r.ok) throw new Error(r.status);
+    e.target.reset(); out.className="ok"; out.textContent="Grazie! Abbiamo ricevuto la segnalazione.";
+  }catch{ out.className="err"; out.textContent="Invio non riuscito. Riprova più tardi."; }
+});
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+
+render();
+load();
+})();
+</script>
+</body>
+</html>

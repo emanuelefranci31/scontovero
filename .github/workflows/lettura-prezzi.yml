@@ -1,0 +1,45 @@
+name: Lettura prezzi giornaliera
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # ogni giorno alle 05:17 UTC (06:17 in inverno, 07:17 in estate in Italia)
+  workflow_dispatch:        # permette di avviarla a mano da GitHub > Actions
+  push:
+    paths: ["prodotti.json"] # quando aggiungi prodotti parte subito una lettura
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lettura-prezzi
+  cancel-in-progress: false
+
+jobs:
+  leggi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Test estrazione
+        run: node scraper/test.mjs
+
+      - name: Leggi i prezzi
+        run: node scraper/scrape.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "scontovero-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nessun dato nuovo"; exit 0; fi
+          git commit -m "Prezzi del $(TZ=Europe/Rome date +%F)"
+          git pull --rebase
+          git push

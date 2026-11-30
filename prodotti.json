@@ -1,0 +1,13 @@
+{
+ "_istruzioni": "Aggiungi un oggetto per ogni prodotto da monitorare. Obbligatorio solo 'url'. 'id' (solo lettere minuscole, numeri e trattini) non va mai cambiato dopo la prima lettura. 'attivo': false sospende il prodotto. 'regexPrezzo'/'regexBarrato' servono solo se la lettura automatica non trova il prezzo.",
+ "prodotti": [
+  {
+   "id": "esempio-da-sostituire",
+   "nome": "Nome del prodotto",
+   "negozio": "Nome negozio",
+   "categoria": "Elettrodomestici",
+   "url": "https://www.esempio.it/pagina-prodotto",
+   "attivo": false
+  }
+ ]
+}
