@@ -1,0 +1,13 @@
+{
+ "id": "mw-airpods-pro-3",
+ "punti": [],
+ "nome": "Apple AirPods Pro 3",
+ "negozio": "MediaWorld",
+ "url": "https://www.mediaworld.it/it/product/_apple-airpods-pro-3-187780.html",
+ "categoria": "Audio",
+ "ultimoTentativo": {
+  "data": "2026-11-30",
+  "ok": false,
+  "errore": "HTTP 403 (bloccato dal sito)"
+ }
+}

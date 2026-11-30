@@ -1,0 +1,13 @@
+{
+ "id": "mw-switch-2",
+ "punti": [],
+ "nome": "Nintendo Switch 2",
+ "negozio": "MediaWorld",
+ "url": "https://www.mediaworld.it/it/product/_nintendo-switch-2-nero-154851883.html",
+ "categoria": "Console",
+ "ultimoTentativo": {
+  "data": "2026-11-30",
+  "ok": false,
+  "errore": "HTTP 403 (bloccato dal sito)"
+ }
+}

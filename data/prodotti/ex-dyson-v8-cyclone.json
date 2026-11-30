@@ -1,0 +1,19 @@
+{
+ "id": "ex-dyson-v8-cyclone",
+ "punti": [
+  {
+   "d": "2026-11-30",
+   "p": 249,
+   "b": 313.9
+  }
+ ],
+ "nome": "Dyson V8 Cyclone",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/v8-cyclone/exp923676",
+ "categoria": "Pulizia casa",
+ "ultimoTentativo": {
+  "data": "2026-11-30",
+  "ok": true,
+  "errore": null
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "eu-ps5-slim",
+ "punti": [
+  {
+   "d": "2026-11-30",
+   "p": 549,
+   "disp": "OutOfStock"
+  }
+ ],
+ "nome": "Sony PlayStation 5 Slim",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/gaming/playstation-5/console-ps5/sony-computer---console-playstation-5-%28model-group---slim%29/232012886.html",
+ "categoria": "Console",
+ "ultimoTentativo": {
+  "data": "2026-11-30",
+  "ok": true,
+  "errore": null
+ }
+}
