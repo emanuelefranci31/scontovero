@@ -2,12 +2,193 @@
  "_istruzioni": "Aggiungi un oggetto per ogni prodotto da monitorare. Obbligatorio solo 'url'. 'id' (solo lettere minuscole, numeri e trattini) non va mai cambiato dopo la prima lettura. 'attivo': false sospende il prodotto. 'regexPrezzo'/'regexBarrato' servono solo se la lettura automatica non trova il prezzo.",
  "prodotti": [
   {
-   "id": "esempio-da-sostituire",
-   "nome": "Nome del prodotto",
-   "negozio": "Nome negozio",
-   "categoria": "Elettrodomestici",
-   "url": "https://www.esempio.it/pagina-prodotto",
-   "attivo": false
+   "id": "mw-iphone-17-256",
+   "nome": "Apple iPhone 17 256GB Nero",
+   "negozio": "MediaWorld",
+   "categoria": "Smartphone",
+   "url": "https://www.mediaworld.it/it/product/_apple-iphone-17-256-gb-nero-162258096.html"
+  },
+  {
+   "id": "mw-galaxy-s25-512",
+   "nome": "Samsung Galaxy S25 512GB Navy",
+   "negozio": "MediaWorld",
+   "categoria": "Smartphone",
+   "url": "https://www.mediaworld.it/it/product/_samsung-galaxy-s25-512-gb-blu-marino-149593346.html"
+  },
+  {
+   "id": "mw-switch-2",
+   "nome": "Nintendo Switch 2",
+   "negozio": "MediaWorld",
+   "categoria": "Console",
+   "url": "https://www.mediaworld.it/it/product/_nintendo-switch-2-nero-154851883.html"
+  },
+  {
+   "id": "mw-airpods-pro-3",
+   "nome": "Apple AirPods Pro 3",
+   "negozio": "MediaWorld",
+   "categoria": "Audio",
+   "url": "https://www.mediaworld.it/it/product/_apple-airpods-pro-3-187780.html"
+  },
+  {
+   "id": "mw-dyson-v15",
+   "nome": "Dyson V15 Detect Absolute",
+   "negozio": "MediaWorld",
+   "categoria": "Pulizia casa",
+   "url": "https://www.mediaworld.it/it/product/_dyson-dyson-v15-detect-absolute-scopa-elettrica-senza-filo-senza-sacco-660-w-191532.html"
+  },
+  {
+   "id": "mw-airwrap-id",
+   "nome": "Dyson Airwrap i.d. Lisci-Mossi",
+   "negozio": "MediaWorld",
+   "categoria": "Cura persona",
+   "url": "https://www.mediaworld.it/it/product/_multi-styler-dyson-airwrap-id-lisci-mossi-496363.html"
+  },
+  {
+   "id": "mw-magnifica-evo",
+   "nome": "De'Longhi Magnifica Evo ECAM290.81.TB",
+   "negozio": "MediaWorld",
+   "categoria": "Cucina",
+   "url": "https://www.mediaworld.it/it/product/_macchina-caffe-espresso-delonghi-magnifica-evo-ecam29081tb-1450-w-nero-titanio-141921315.html"
+  },
+  {
+   "id": "mw-ninja-double-stack",
+   "nome": "Ninja Double Stack XL 9,5L friggitrice ad aria",
+   "negozio": "MediaWorld",
+   "categoria": "Cucina",
+   "url": "https://www.mediaworld.it/it/product/_friggitrice-ad-aria-ninja-airfryer-flexdrawer-104l-364256.html"
+  },
+  {
+   "id": "mw-roborock-qrevo-5ae",
+   "nome": "Roborock Qrevo 5AE",
+   "negozio": "MediaWorld",
+   "categoria": "Pulizia casa",
+   "url": "https://www.mediaworld.it/it/product/_roborock-qrevo-5ae-aspirapolvere-robot-428630.html"
+  },
+  {
+   "id": "eu-iphone-17-pro-max-256",
+   "nome": "Apple iPhone 17 Pro Max 256GB Blu Profondo",
+   "negozio": "Euronics",
+   "categoria": "Smartphone",
+   "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/iphone/apple---iphone-17-pro-max-256gb-blu-profondo/252011543.html"
+  },
+  {
+   "id": "eu-ps5-slim",
+   "nome": "Sony PlayStation 5 Slim",
+   "negozio": "Euronics",
+   "categoria": "Console",
+   "url": "https://www.euronics.it/gaming/playstation-5/console-ps5/sony-computer---console-playstation-5-%28model-group---slim%29/232012886.html"
+  },
+  {
+   "id": "eu-ps5-pro",
+   "nome": "Sony PlayStation 5 Pro",
+   "negozio": "Euronics",
+   "categoria": "Console",
+   "url": "https://www.euronics.it/gaming/playstation-5/console-ps5/sony-computer---playstation%C2%AE5-pro-console-white/242015606.html"
+  },
+  {
+   "id": "eu-airpods-pro-3",
+   "nome": "Apple AirPods Pro 3",
+   "negozio": "Euronics",
+   "categoria": "Audio",
+   "url": "https://www.euronics.it/tv-e-audio/cuffie-e-auricolari/apple-airpods/apple---airpods-pro-3-bianco/252011697.html"
+  },
+  {
+   "id": "eu-lg-oled48-g5",
+   "nome": "LG OLED evo 48\" OLED48G56LS",
+   "negozio": "Euronics",
+   "categoria": "TV",
+   "url": "https://www.euronics.it/tv-e-audio/tv/tv-4k/lg---smart-tv-oled-evo-ai-uhd-4k-48-oled48g56ls-silver/252003151.html"
+  },
+  {
+   "id": "eu-macbook-air-15-m4",
+   "nome": "Apple MacBook Air 15\" M4 16GB 256GB",
+   "negozio": "Euronics",
+   "categoria": "Informatica",
+   "url": "https://www.euronics.it/informatica/mac/macbook/apple---macbook-air-15---m4-10-cpu-10-gpu-16gb-256gb-ssd-galassia/252003089.html"
+  },
+  {
+   "id": "eu-airwrap-id",
+   "nome": "Dyson Airwrap i.d. Lisci-Mossi",
+   "negozio": "Euronics",
+   "categoria": "Cura persona",
+   "url": "https://www.euronics.it/elettrodomestici/bellezza--salute--benessere/piastre/dyson---multi-styler-airwrap-i.d.-lisci-mossi-oro-rosa/252010204.html"
+  },
+  {
+   "id": "eu-dyson-v8-cyclone",
+   "nome": "Dyson V8 Cyclone",
+   "negozio": "Euronics",
+   "categoria": "Pulizia casa",
+   "url": "https://www.euronics.it/elettrodomestici/pulizia--stiro-e-cucito/scope-elettriche/dyson---scopa-elettrica-v8-cyclone-grigio--verde/262005668.html"
+  },
+  {
+   "id": "eu-dyson-v16-piston",
+   "nome": "Dyson V16 Piston Animal",
+   "negozio": "Euronics",
+   "categoria": "Pulizia casa",
+   "url": "https://www.euronics.it/elettrodomestici/pulizia--stiro-e-cucito/scope-elettriche/dyson---scopa-elettrica-v16-piston-animal/252010201.html"
+  },
+  {
+   "id": "ex-iphone-17-256",
+   "nome": "Apple iPhone 17 256GB Lavanda",
+   "negozio": "Expert",
+   "categoria": "Smartphone",
+   "url": "https://www.expert.it/it/it/exp/shop/product/iphone-17-256gb-lavanda/exp899450",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-iphone-17-pro-max-256",
+   "nome": "Apple iPhone 17 Pro Max 256GB Blu Profondo",
+   "negozio": "Expert",
+   "categoria": "Smartphone",
+   "url": "https://www.expert.it/it/it/exp/shop/product/iphone-17-pro-max-256gb-blu-profondo/exp899425",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-iphone-16-128",
+   "nome": "Apple iPhone 16 128GB Nero",
+   "negozio": "Expert",
+   "categoria": "Smartphone",
+   "url": "https://www.expert.it/it/it/exp/shop/product/iphone-16-128gb-nero/exp868275",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-dyson-v8-cyclone",
+   "nome": "Dyson V8 Cyclone",
+   "negozio": "Expert",
+   "categoria": "Pulizia casa",
+   "url": "https://www.expert.it/it/it/exp/shop/product/v8-cyclone/exp923676",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-airwrap-origin",
+   "nome": "Dyson Airwrap Origin",
+   "negozio": "Expert",
+   "categoria": "Cura persona",
+   "url": "https://www.expert.it/it/it/exp/shop/product/airwrap-origin/exp838862",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-playstation-portal",
+   "nome": "Sony PlayStation Portal",
+   "negozio": "Expert",
+   "categoria": "Console",
+   "url": "https://www.expert.it/it/it/exp/shop/product/playstation-portal-remote-player-per-console-ps5-midnight-black/exp882533",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
+  },
+  {
+   "id": "ex-switch-oled",
+   "nome": "Nintendo Switch OLED Bianco",
+   "negozio": "Expert",
+   "categoria": "Console",
+   "url": "https://www.expert.it/it/it/exp/shop/product/console-switch-oled-bianco/exp754389",
+   "regexPrezzo": "\"sellprice_ati\":\"([0-9.]+)\"",
+   "regexBarrato": "\"unitprice_ati\":\"([0-9.]+)\""
   }
  ]
 }
