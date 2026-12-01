@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-01T16:12:47.496Z",
+ "aggiornato": "2026-12-01T21:24:23.420Z",
  "giorno": "2026-12-01",
  "letti": 80,
- "falliti": 23,
+ "falliti": 0,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -95,11 +95,6 @@
    "errore": null
   },
   {
-   "id": "ye-iphone-17-256",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-iphone-17-pro-256",
    "ok": true,
    "errore": null
@@ -115,11 +110,6 @@
    "errore": null
   },
   {
-   "id": "ye-galaxy-s25-ultra",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-galaxy-s25",
    "ok": true,
    "errore": null
@@ -133,11 +123,6 @@
    "id": "un-galaxy-a56",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-galaxy-a56",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "un-pixel-10",
@@ -160,11 +145,6 @@
    "errore": null
   },
   {
-   "id": "ye-airpods-4-anc",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "ex-airpods-pro-3",
    "ok": true,
    "errore": null
@@ -175,11 +155,6 @@
    "errore": null
   },
   {
-   "id": "ye-airpods-pro-3",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-jbl-flip-7",
    "ok": true,
    "errore": null
@@ -188,11 +163,6 @@
    "id": "un-jbl-flip-7",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-jbl-flip-7",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-switch-2",
@@ -210,29 +180,14 @@
    "errore": null
   },
   {
-   "id": "ye-switch-2",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "un-ps5-pro",
    "ok": true,
    "errore": null
   },
   {
-   "id": "ye-ps5-pro",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "un-ps5-slim",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-ps5-slim",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-dyson-v15",
@@ -265,11 +220,6 @@
    "errore": null
   },
   {
-   "id": "ye-dyson-supersonic",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "ex-dyson-airwrap",
    "ok": true,
    "errore": null
@@ -278,11 +228,6 @@
    "id": "un-dyson-airwrap",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-dyson-airwrap",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-magnifica-evo",
@@ -310,11 +255,6 @@
    "errore": null
   },
   {
-   "id": "ye-ninja-double-stack",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-roborock-qrevo",
    "ok": true,
    "errore": null
@@ -330,11 +270,6 @@
    "errore": null
   },
   {
-   "id": "ye-roborock-qrevo",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-kindle-paperwhite",
    "ok": true,
    "errore": null
@@ -343,11 +278,6 @@
    "id": "un-kindle-paperwhite",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-kindle-paperwhite",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-ipad-11",
@@ -385,16 +315,6 @@
    "errore": null
   },
   {
-   "id": "ye-forerunner-265",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
-   "id": "ye-apple-watch-11",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-galaxy-watch-8",
    "ok": true,
    "errore": null
@@ -408,11 +328,6 @@
    "id": "un-galaxy-watch-8",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-galaxy-watch-8",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-iphone-16-128",
@@ -430,11 +345,6 @@
    "errore": null
   },
   {
-   "id": "ye-iphone-16e",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-nespresso-vertuo",
    "ok": true,
    "errore": null
@@ -443,11 +353,6 @@
    "id": "un-nespresso-vertuo",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-nespresso-vertuo",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-philips-airfryer",
@@ -463,11 +368,6 @@
    "id": "un-philips-airfryer",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-philips-airfryer",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   },
   {
    "id": "eu-samsung-qled-55",
@@ -495,16 +395,6 @@
    "errore": null
   },
   {
-   "id": "ye-galaxy-tab-s10",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
-   "id": "ye-playstation-portal",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
-  },
-  {
    "id": "eu-redmi-note-15",
    "ok": true,
    "errore": null
@@ -513,11 +403,6 @@
    "id": "un-bose-qc-ultra",
    "ok": true,
    "errore": null
-  },
-  {
-   "id": "ye-bose-qc-ultra",
-   "ok": false,
-   "errore": "robots.txt non permette la lettura"
   }
  ]
 }
