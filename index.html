@@ -7,6 +7,12 @@
 <meta name="description" content="Lo sconto è vero o gonfiato? Confrontiamo ogni offerta con il prezzo più basso dei 30 giorni precedenti, come prevede la Direttiva Omnibus.">
 <meta property="og:title" content="ScontoVero – lo sconto è vero o gonfiato?">
 <meta property="og:description" content="Storico prezzi e verifica degli sconti secondo la regola dei 30 giorni.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scontovero.netlify.app/">
+<meta property="og:image" content="https://scontovero.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Indirizzo dei dati aggiornati ogni giorno su GitHub. Vuoto = usa data/index.json pubblicato con il sito.
      Esempio: https://raw.githubusercontent.com/NOME-UTENTE/scontovero/main/data/index.json -->
 <meta name="sv-dati" content="https://raw.githubusercontent.com/emanuelefranci31/scontovero/main/data/index.json">
@@ -96,6 +102,15 @@ h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
 .finder-out{margin-top:12px;font-size:15px}
 .finder-out .panel{padding:14px 16px}
 .finder-out p{margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips:empty{display:none}
+.toolbar .row{display:flex;gap:8px;width:100%}
+.toolbar .row select{flex:0 0 auto;width:auto;max-width:48%}
+.toolbar .row .search{flex:1 1 auto;max-width:none;margin:0}
+@media (max-width:560px){.toolbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}.toolbar .chips::-webkit-scrollbar{display:none}.chip{flex:none}}
+.note{font-size:15px;color:var(--text);background:var(--warning-bg);border-radius:10px;padding:12px 14px;margin:0 0 14px;line-height:1.45}
+.item .cmp{color:var(--text)}
+.item .cmp b{color:var(--good);font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--text-2);margin:0 0 14px}
 .key span{display:inline-flex;align-items:center;gap:6px}
 .key i{width:12px;height:12px;border-radius:3px;display:inline-block}
@@ -223,6 +238,7 @@ footer p{margin:0 0 8px}
   <section id="offerte">
     <h2>I prodotti che seguiamo</h2>
     <p class="sub">Tocca un prodotto per vedere il grafico dei prezzi.</p>
+    <p class="note hidden" id="rodaggio"></p>
     <div class="key" aria-label="Legenda colori">
       <span><i style="background:var(--good)"></i>Sconto vero</span>
       <span><i style="background:var(--serious)"></i>Gonfiato</span>
@@ -231,8 +247,12 @@ footer p{margin:0 0 8px}
       <span><i style="background:var(--neutral)"></i>Nessuno sconto</span>
     </div>
     <div class="toolbar" id="toolbar">
-      <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-      <input class="search" id="search" type="search" placeholder="Cerca prodotto o negozio" aria-label="Cerca prodotto o negozio">
+      <div class="chips" id="cats" aria-label="Categorie"></div>
+      <div class="row">
+        <select id="shopsel" aria-label="Negozio"></select>
+        <input class="search" id="search" type="search" placeholder="Cerca un prodotto" aria-label="Cerca un prodotto">
+      </div>
+      <div class="chips" id="chips" aria-label="Verdetti"></div>
     </div>
     <div class="list" id="cards"></div>
     <div class="empty hidden" id="empty"></div>
@@ -411,7 +431,7 @@ const DEMO=[
 ];
 
 // ---------- dati reali ----------
-let REAL=[]; let AFF={}; let filter="tutti"; let query=""; let selected=null;
+let REAL=[]; let AFF={}; let filter="tutti"; let cat="tutte"; let shop="tutti"; let query=""; let selected=null;
 function fromRecord(r,endDay){
   const pts=(r.punti||[]).filter(x=>x&&x.d&&x.p>0).map(x=>({date:parseISO(x.d),price:+x.p,was:x.b?+x.b:null,disp:x.disp||null})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
   const end=endDay&&pts.length&&endDay>pts[pts.length-1].date?endDay:(pts.length?pts[pts.length-1].date:null);
@@ -430,6 +450,9 @@ async function load(){
     const endDay=parseISO(j.giorno);
     AFF=j.affiliati||{};
     REAL=(j.prodotti||[]).map(r=>fromRecord(r,endDay)).filter(p=>p.series.length); // i prodotti mai letti restano solo in data/stato.json
+    const first=REAL.reduce((m,p)=>!m||p.series[0].date<m?p.series[0].date:m,null);
+    if(first){ const ready=addDays(first,30);
+      if(ready>TODAY){ const r=$("rodaggio"); r.innerHTML=`<strong>Siamo in rodaggio.</strong> Seguiamo questi prezzi dal ${dFmtL(first)}. Per dire se uno sconto è vero servono 30 giorni di storico, quindi i primi verdetti arrivano dal <strong>${dFmtL(ready)}</strong>. Intanto puoi vedere il prezzo di oggi e in quale negozio costa meno.`; r.classList.remove("hidden"); } }
     const when=j.aggiornato?new Date(j.aggiornato):null;
     const fresh=when&&(Date.now()-when)<36*3600e3;
     $("status").innerHTML=when
@@ -457,31 +480,51 @@ function cardLine(p){ // frase breve sotto il nome
   if(lv==="warning"&&a.start) return `Prezzo cambiato il ${dFmt(a.start)}`;
   return "";
 }
+function cmpLine(p){ // stesso EAN in altri negozi
+  if(p.demo) return "";
+  const s=sameProduct(p); if(s.length<2) return "";
+  const min=s[0];
+  if(p.a.now<=min.a.now+0.005) return `<span class="line cmp"><b>Il prezzo più basso</b> tra ${s.length} negozi</span>`;
+  return `<span class="line cmp">Costa meno su ${esc(min.shop)}: <b>${eur(min.a.now)}</b></span>`;
+}
 function cardHTML(p){
   const a=p.a, v=a.verdict;
   return `<button class="item lv-${v.level}" data-id="${esc(p.id)}">
     ${ICONS[v.level]}
-    <span class="mid"><span class="name">${esc(p.name)}</span><span class="line"><span class="vt">${esc(v.title)}</span> · ${esc(p.shop)}</span>${cardLine(p)?`<span class="line">${esc(cardLine(p))}</span>`:""}</span>
+    <span class="mid"><span class="name">${esc(p.name)}</span><span class="line"><span class="vt">${esc(v.title)}</span> · ${esc(p.shop)}</span>${cardLine(p)?`<span class="line">${esc(cardLine(p))}</span>`:""}${cmpLine(p)}</span>
     <span class="right"><span class="now">${eur(a.now)}</span>${a.was&&a.was>a.now?`<span class="was">${eur(a.was)}</span>`:""}</span>
   </button>`;
 }
 const FILTERS=[["tutti","Tutti",()=>true],["critical","Sconti finti",p=>p.a.verdict.level==="critical"],["serious","Gonfiati",p=>p.a.verdict.level==="serious"],["good","Veri",p=>p.a.verdict.level==="good"],["warning","In verifica",p=>p.a.verdict.level==="warning"]];
 function render(){
-  const chips=$("chips");
-  chips.innerHTML=FILTERS.map(([k,l,f])=>{const c=REAL.filter(f).length;return (k==="tutti"||c)?`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}<span class="c">${c}</span></button>`:"";}).join("");
+  const inShop=p=>shop==="tutti"||p.shop===shop, inCat=p=>cat==="tutte"||p.cat===cat;
+  const cats=[...new Set(REAL.filter(inShop).map(p=>p.cat).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"it"));
+  if(cat!=="tutte"&&!cats.includes(cat)) cat="tutte";
+  $("cats").innerHTML=REAL.length?[["tutte","Tutti",REAL.filter(inShop).length],...cats.map(c=>[c,c,REAL.filter(p=>inShop(p)&&p.cat===c).length])]
+    .map(([k,l,c])=>`<button class="chip" data-c="${esc(k)}" aria-pressed="${cat===k}">${esc(l)}<span class="c">${c}</span></button>`).join(""):"";
+  const shops=[...new Set(REAL.map(p=>p.shop).filter(Boolean))].sort();
+  const sel=$("shopsel");
+  sel.innerHTML=`<option value="tutti">Tutti i negozi</option>`+shops.map(x=>`<option${x===shop?" selected":""}>${esc(x)}</option>`).join("");
+  sel.classList.toggle("hidden",shops.length<2);
+  const base=REAL.filter(p=>inShop(p)&&inCat(p));
+  const useful=FILTERS.filter(([k,,f])=>k!=="tutti"&&base.some(f)).length;
+  if(useful<2) filter="tutti";
+  $("chips").innerHTML=useful<2?"":FILTERS.map(([k,l,f])=>{const c=base.filter(f).length;return (k==="tutti"||c)?`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}<span class="c">${c}</span></button>`:"";}).join("");
   $("toolbar").classList.toggle("hidden",!REAL.length);
   const f=FILTERS.find(x=>x[0]===filter)[2];
   const q=query.toLowerCase();
-  const list=REAL.filter(f).filter(p=>!q||(p.name+" "+p.shop+" "+(p.cat||"")).toLowerCase().includes(q))
+  const list=base.filter(f).filter(p=>!q||(p.name+" "+p.shop+" "+(p.cat||"")).toLowerCase().includes(q))
     .sort((a,b)=>ORDER[a.a.verdict.level]-ORDER[b.a.verdict.level]||(b.a.realPct||0)-(a.a.realPct||0)||a.name.localeCompare(b.name));
   $("cards").innerHTML=list.map(cardHTML).join("");
   const empty=$("empty");
   if(!REAL.length){ empty.innerHTML="Non ci sono ancora prodotti monitorati. Nel frattempo guarda gli esempi qui sotto o verifica un'offerta con il modulo."; empty.classList.remove("hidden"); }
-  else if(!list.length){ empty.textContent="Nessun prodotto corrisponde alla ricerca."; empty.classList.remove("hidden"); }
+  else if(!list.length){ empty.textContent="Nessun prodotto corrisponde ai filtri o alla ricerca."; empty.classList.remove("hidden"); }
   else empty.classList.add("hidden");
   $("demo-cards").innerHTML=DEMO.map(cardHTML).join("");
 }
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;render();});
+$("cats").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;cat=c.dataset.c;render();});
+$("shopsel").addEventListener("change",e=>{shop=e.target.value;render();});
 $("search").addEventListener("input",e=>{query=e.target.value.trim();render();});
 document.addEventListener("click",e=>{
   const c=e.target.closest(".item"); if(!c)return;
@@ -548,9 +591,12 @@ function renderDetail(p){
   el.scrollTop=0; sheet.scrollTop=0;
   if(a.series.length) drawChart(a);
   $("share").onclick=()=>{
-    const url=location.href;
-    if(navigator.share) navigator.share({title:"ScontoVero",text:`${p.name}: ${v.title}`,url}).catch(()=>{});
-    else if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast("Link copiato")).catch(()=>toast("Copia non riuscita"));
+    const url=location.origin+location.pathname+"#p="+p.id;
+    const s=sameProduct(p), min=s[0];
+    let text=p.demo?`${p.name}: ${v.title}`:`${p.name}: ${eur(a.now)} su ${p.shop}. ${v.title}.`;
+    if(!p.demo&&s.length>1&&min.id!==p.id&&min.a.now<a.now-0.005) text+=` Su ${min.shop} costa ${eur(min.a.now)}.`;
+    if(navigator.share) navigator.share({title:"ScontoVero",text,url}).catch(()=>{});
+    else if(navigator.clipboard) navigator.clipboard.writeText(text+" "+url).then(()=>toast("Link copiato")).catch(()=>toast("Copia non riuscita"));
   };
 }
 
