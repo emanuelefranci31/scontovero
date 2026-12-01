@@ -1,0 +1,19 @@
+{
+ "id": "eu-philips-airfryer",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 58.9
+  }
+ ],
+ "nome": "Philips Friggitrice ad aria series 1000 DA 4.2L NA120/00-Nero",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/elettrodomestici/cucina---cottura-cibi/friggitrici/philips---friggitrice-ad-aria-series-1000-da-4.2l-na120-00-nero/242004532.html",
+ "categoria": "Cucina",
+ "ean": "8720389033827",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

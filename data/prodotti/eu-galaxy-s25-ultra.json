@@ -1,0 +1,19 @@
+{
+ "id": "eu-galaxy-s25-ultra",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 1499
+  }
+ ],
+ "nome": "Samsung Smartphone Galaxy S25 Ultra 256GB-Titanium White Silver",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/samsung---smartphone-galaxy-s25-ultra-256gb-titanium-white-silver/252000329.html",
+ "categoria": "Smartphone",
+ "ean": "8806097022459",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

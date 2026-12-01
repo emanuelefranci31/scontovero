@@ -1,0 +1,19 @@
+{
+ "id": "eu-ninja-double-stack",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 139
+  }
+ ],
+ "nome": "Ninja FRIGGITRICE AD ARIA 9,5 LT SL400EU-Grigio",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/elettrodomestici/cucina---cottura-cibi/friggitrici/ninja---friggitrice-ad-aria-9-5-lt-sl400eu-grigio/242004560.html",
+ "categoria": "Cucina",
+ "ean": "0622356280822",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

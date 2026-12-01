@@ -1,0 +1,19 @@
+{
+ "id": "ex-airpods-pro-3",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 224.9
+  }
+ ],
+ "nome": "Apple AirPods Pro (terza generazione)",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/airpods-pro-terza-generazione-airpods-pro-3rd-generation-cuffie-true-wireles/exp899466",
+ "categoria": "Audio",
+ "ean": "0195950543742",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

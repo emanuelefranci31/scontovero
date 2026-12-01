@@ -1,0 +1,19 @@
+{
+ "id": "eu-galaxy-watch-8",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 279
+  }
+ ],
+ "nome": "Samsung Galaxy Watch8 44mm BT 2+32GB-Graphite",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/telefonia/wearable/smartwatch/samsung---galaxy-watch8-44mm-bt-232gb-graphite/252008925.html",
+ "categoria": "Smartwatch",
+ "ean": "8806097415671",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

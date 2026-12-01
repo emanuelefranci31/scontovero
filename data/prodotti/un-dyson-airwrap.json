@@ -1,0 +1,20 @@
+{
+ "id": "un-dyson-airwrap",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 249,
+   "b": 429
+  }
+ ],
+ "nome": "Dyson Airwrap™ Origin",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Piastre-per-capelli/Dyson-Airwrap-Origin-pidDYSAWLITE",
+ "categoria": "Cura persona",
+ "ean": "5025155099421",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

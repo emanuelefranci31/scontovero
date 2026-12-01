@@ -1,0 +1,19 @@
+{
+ "id": "eu-ipad-11",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 889
+  }
+ ],
+ "nome": "Apple iPad 11\" Wi-Fi 512GB (2025)-Blu",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/informatica/tablet-ed-ebook-reader/ipad/apple---ipad-11-wi-fi-512gb-%282025%29-blu/252003040.html",
+ "categoria": "Informatica",
+ "ean": "0195950088380",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

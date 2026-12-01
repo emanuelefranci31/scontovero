@@ -1,0 +1,19 @@
+{
+ "id": "un-iphone-17-256",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 989
+  }
+ ],
+ "nome": "Apple iPhone 17 256GB Bianco",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/iPhone/iPhone-17-256GB-Bianco-pidAPLIPHONE17256W",
+ "categoria": "Smartphone",
+ "ean": "0195950643701",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

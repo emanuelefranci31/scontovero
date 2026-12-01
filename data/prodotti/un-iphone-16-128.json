@@ -1,0 +1,19 @@
+{
+ "id": "un-iphone-16-128",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 849
+  }
+ ],
+ "nome": "Apple iPhone 16 128GB Nero",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/iPhone/iPhone-16-128GB-Nero-pidAPLIPHONE16128",
+ "categoria": "Smartphone",
+ "ean": "0195949821899",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

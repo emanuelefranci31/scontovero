@@ -1,0 +1,19 @@
+{
+ "id": "ex-philips-airfryer",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 172.9
+  }
+ ],
+ "nome": "Philips Airfryer Serie 5000 da 7.2L e Cottura a Vapore, Friggitrice",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/airfryer-serie-5000-da-7-2l-e-cottura-a-vapore-friggitrice-ad-aria-21-in-1-pul/exp916146",
+ "categoria": "Cucina",
+ "ean": "8720389067105",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

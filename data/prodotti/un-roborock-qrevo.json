@@ -1,0 +1,19 @@
+{
+ "id": "un-roborock-qrevo",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 699
+  }
+ ],
+ "nome": "Roborock Qrevo Edge 2 Pro Bianco",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Robot-Aspirapolvere/Qrevo-Edge-2-Pro-pidRCK8011867",
+ "categoria": "Pulizia casa",
+ "ean": "6936905905000",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

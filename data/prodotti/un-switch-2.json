@@ -1,0 +1,19 @@
+{
+ "id": "un-switch-2",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 499
+  }
+ ],
+ "nome": "Nintendo Switch 2 console da gioco portatile 20,1 cm (7.9\") 256 GB",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Console-Nintendo-Switch-2/Switch-2-pidNINSWITCH2ST",
+ "categoria": "Gaming",
+ "ean": "0045496321444",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "un-bose-qc-ultra",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 199,
+   "b": 299.9
+  }
+ ],
+ "nome": "Bose QuietComfort Ultra (2nd Gen) Auricolare True Wireless Stereo",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Cuffie-e-Auricolari/QuietComfort-Ultra-2nd-Gen-pidBOSQCULTRAEB2BK",
+ "categoria": "Audio",
+ "ean": "0017817861120",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

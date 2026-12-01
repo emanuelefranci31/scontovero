@@ -1,0 +1,19 @@
+{
+ "id": "un-iphone-16e",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 899
+  }
+ ],
+ "nome": "Apple iPhone 16e 512GB Bianco",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/iPhone/iPhone-16e-512GB-Bianco-pidAPLIPHONE16E512W",
+ "categoria": "Smartphone",
+ "ean": "0195950051513",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "un-macbook-air-13",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 1599
+  }
+ ],
+ "nome": "Apple MacBook Air 13\" M5 chip 10‑core CPU 10‑core GPU, 16GB, 1TB SSD",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/MacBook/MacBook-Air-13-M5-chip-10core-CPU-10core-GPU-16GB-1TB-SSD---Galassia-pidAPLMDHC4TA",
+ "categoria": "Informatica",
+ "ean": "0195950689372",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

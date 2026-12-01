@@ -1,0 +1,19 @@
+{
+ "id": "un-philips-airfryer",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 99.8
+  }
+ ],
+ "nome": "Philips Serie 3000 Airfryer XL 6.2L, Friggitrice ad aria 14-in-1, App",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Friggitrici/Airfryer-XL-6-2L-Friggitrice-ad-aria-14-in-1-App-per-ricette-HD9270-70-pidPHIHD927070",
+ "categoria": "Cucina",
+ "ean": "8710103972105",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

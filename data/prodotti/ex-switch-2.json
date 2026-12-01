@@ -1,0 +1,19 @@
+{
+ "id": "ex-switch-2",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 498.9
+  }
+ ],
+ "nome": "Nintendo Switch 2",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/switch-2/exp929627",
+ "categoria": "Gaming",
+ "ean": "0045496337414",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

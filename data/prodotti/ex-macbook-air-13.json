@@ -1,0 +1,19 @@
+{
+ "id": "ex-macbook-air-13",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 1341.9
+  }
+ ],
+ "nome": "Apple MacBook Air 13\" M5 Chip 10-core CPU 8-core GPU, 16GB, 512GB SSD",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/macbook-air-13-m5-chip-10-core-cpu-8-core-gpu-16gb-512gb-ssd-celeste/exp914486",
+ "categoria": "Informatica",
+ "ean": "0195950691726",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

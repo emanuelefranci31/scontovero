@@ -1,0 +1,19 @@
+{
+ "id": "un-nespresso-vertuo",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 69.99
+  }
+ ],
+ "nome": "Krups Vertuo Pop Nespresso by XN9205",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Macchine-caff/Vertuo-Pop-Nespresso-by-Krups-XN9205-pidKRUXN9205K",
+ "categoria": "Cucina",
+ "ean": "3045380022096",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

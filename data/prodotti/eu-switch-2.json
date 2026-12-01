@@ -1,0 +1,19 @@
+{
+ "id": "eu-switch-2",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 499.99
+  }
+ ],
+ "nome": "Nintendo SWITCH 2-Nero",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/gaming/nintendo-switch-2/console-nintendo-switch-2/nintendo---switch-2-nero/252004356.html",
+ "categoria": "Gaming",
+ "ean": "0045496321444",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

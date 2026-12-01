@@ -1,0 +1,19 @@
+{
+ "id": "eu-roborock-qrevo",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 299
+  }
+ ],
+ "nome": "Roborock Aspirapolvere robot QREVO 5AE-Nero",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/elettrodomestici/pulizia--stiro-e-cucito/aspirapolvere-robot/roborock---aspirapolvere-robot-qrevo-5ae-nero/252014735.html",
+ "categoria": "Pulizia casa",
+ "ean": "6936905900920",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

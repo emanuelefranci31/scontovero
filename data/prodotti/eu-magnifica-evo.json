@@ -1,0 +1,19 @@
+{
+ "id": "eu-magnifica-evo",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 499
+  }
+ ],
+ "nome": "De’Longhi Macchina da caffè Magnifica Evo ECAM310.60.B-Nero",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/elettrodomestici/caffe/macchine-caffe-automatiche/de-longhi---macchina-da-caffe-magnifica-evo-ecam310.60.b-nero/252001412.html",
+ "categoria": "Cucina",
+ "ean": "8004399029125",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

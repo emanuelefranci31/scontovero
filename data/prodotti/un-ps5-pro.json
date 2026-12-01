@@ -1,0 +1,19 @@
+{
+ "id": "un-ps5-pro",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 899.99
+  }
+ ],
+ "nome": "Sony Interactive Entertainment PlayStation 5 Pro 2 TB Wi-Fi Nero",
+ "negozio": "Unieuro",
+ "url": "https://www.unieuro.it/online/Console-Playstation-5/PlayStation-5-Pro-pidSON1000050720",
+ "categoria": "Gaming",
+ "ean": "0711719024040",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

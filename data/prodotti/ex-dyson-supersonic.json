@@ -1,0 +1,19 @@
+{
+ "id": "ex-dyson-supersonic",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 531.9
+  }
+ ],
+ "nome": "Dyson Supersonic R Lisci Mossi RED Velvet Gold",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/supersonic-r-lisci-mossi-red-velvet-gold/exp915483",
+ "categoria": "Cura persona",
+ "ean": "5025155133071",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

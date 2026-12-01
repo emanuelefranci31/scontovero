@@ -1,0 +1,19 @@
+{
+ "id": "eu-galaxy-s25",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 989
+  }
+ ],
+ "nome": "Samsung Smartphone Galaxy S25 256GB-Icy Blue",
+ "negozio": "Euronics",
+ "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/smartphone-dual-sim/samsung---smartphone-galaxy-s25-256gb-icy-blue/252000310.html",
+ "categoria": "Smartphone",
+ "ean": "8806095853819",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}

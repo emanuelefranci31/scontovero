@@ -1,0 +1,19 @@
+{
+ "id": "ex-magnifica-evo",
+ "punti": [
+  {
+   "d": "2026-12-01",
+   "p": 480.9
+  }
+ ],
+ "nome": "De’Longhi magnifica evo next MACCHINA AUTOMATICA PER CAFFÈ IN",
+ "negozio": "Expert",
+ "url": "https://www.expert.it/it/it/exp/shop/product/magnifica-evo-next-macchina-automatica-per-caffe-in-chicchi-cappuccino-10-be/exp885566",
+ "categoria": "Cucina",
+ "ean": "8004399029125",
+ "ultimoTentativo": {
+  "data": "2026-12-01",
+  "ok": true,
+  "errore": null
+ }
+}
