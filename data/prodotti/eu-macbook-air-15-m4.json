@@ -10,6 +10,11 @@
    "d": "2026-12-01",
    "p": 1309,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-02",
+   "p": 1309,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple MacBook Air 15\" M4 16GB 256GB",
@@ -17,7 +22,7 @@
  "url": "https://www.euronics.it/informatica/mac/macbook/apple---macbook-air-15---m4-10-cpu-10-gpu-16gb-256gb-ssd-galassia/252003089.html",
  "categoria": "Informatica",
  "ultimoTentativo": {
-  "data": "2026-12-01",
+  "data": "2026-12-02",
   "ok": true,
   "errore": null
  },

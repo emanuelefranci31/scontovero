@@ -4,6 +4,10 @@
   {
    "d": "2026-12-01",
    "p": 1341.9
+  },
+  {
+   "d": "2026-12-02",
+   "p": 1341.9
   }
  ],
  "nome": "Apple MacBook Air 13\" M5 Chip 10-core CPU 8-core GPU, 16GB, 512GB SSD",
@@ -12,7 +16,7 @@
  "categoria": "Informatica",
  "ean": "0195950691726",
  "ultimoTentativo": {
-  "data": "2026-12-01",
+  "data": "2026-12-02",
   "ok": true,
   "errore": null
  }

@@ -10,6 +10,11 @@
    "d": "2026-12-01",
    "p": 249,
    "b": 313.9
+  },
+  {
+   "d": "2026-12-02",
+   "p": 249,
+   "b": 313.9
   }
  ],
  "nome": "Dyson V8 Cyclone",
@@ -17,7 +22,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/v8-cyclone/exp923676",
  "categoria": "Pulizia casa",
  "ultimoTentativo": {
-  "data": "2026-12-01",
+  "data": "2026-12-02",
   "ok": true,
   "errore": null
  },
