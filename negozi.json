@@ -1,0 +1,8 @@
+{
+  "_nota": "Link di affiliazione per negozio. Lasciare vuoto finché il programma non è approvato. {url} viene sostituito con l'indirizzo del prodotto (codificato). Esempio Awin: https://www.awin1.com/cread.php?awinmid=ID_NEGOZIO&awinaffid=ID_PUBLISHER&ued={url}",
+  "Euronics": { "affiliato": "" },
+  "Expert": { "affiliato": "" },
+  "Unieuro": { "affiliato": "" },
+  "Yeppon": { "affiliato": "" },
+  "MediaWorld": { "affiliato": "" }
+}

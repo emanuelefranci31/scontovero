@@ -117,6 +117,36 @@ function fromRegex(html, re) {
   try { const m = new RegExp(re, "i").exec(html); return m ? parsePrice(m[1] ?? m[0]) : null; } catch { return null; }
 }
 
+// ---------- codice a barre (EAN/GTIN) ----------
+// Serve a riconoscere lo stesso prodotto su negozi diversi.
+function validGtin(d) {
+  if (!/^\d{8}$|^\d{12,14}$/.test(d)) return false;
+  const digits = d.split("").map(Number), check = digits.pop();
+  const sum = digits.reverse().reduce((t, n, i) => t + n * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === check;
+}
+function normGtin(v) {
+  let d = String(v ?? "").replace(/\D/g, "");
+  if (!validGtin(d)) return null;
+  if (d.length === 12) d = "0" + d;                       // UPC -> EAN-13
+  if (d.length === 14 && d.startsWith("0")) d = d.slice(1);
+  return d;
+}
+export function findEan(html) {
+  for (const b of jsonLdBlocks(html)) {
+    let found = null;
+    walk(b, (n) => {
+      if (found || !hasType(n, "product")) return;
+      for (const k of ["gtin13", "gtin", "gtin14", "gtin12", "gtin8", "ean"]) { const g = normGtin(n[k]); if (g) { found = g; return; } }
+    });
+    if (found) return found;
+  }
+  const re = /["'](?:gtin1?[0-9]?|ean|ean13|productEan)["']\s*:\s*["']?(\d{8,14})/gi;
+  let m;
+  while ((m = re.exec(html))) { const g = normGtin(m[1]); if (g) return g; }
+  return null;
+}
+
 /**
  * @param {string} html
  * @param {{regexPrezzo?: string, regexBarrato?: string}} cfg  regex opzionali del prodotto
@@ -130,6 +160,7 @@ export function extract(html, cfg = {}) {
   const customWas = fromRegex(html, cfg.regexBarrato);
   if (customWas && customWas > r.price) r.was = customWas;
   if (!r.name) r.name = metaTitle(html);
+  r.ean = findEan(html);
   return r;
 }
 

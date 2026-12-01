@@ -5,7 +5,7 @@ on:
     - cron: "17 5 * * *"   # ogni giorno alle 05:17 UTC (06:17 in inverno, 07:17 in estate in Italia)
   workflow_dispatch:        # permette di avviarla a mano da GitHub > Actions
   push:
-    paths: ["prodotti.json"] # quando aggiungi prodotti parte subito una lettura
+    paths: ["prodotti.json", "negozi.json"] # quando cambi prodotti o link affiliati parte subito una lettura
 
 permissions:
   contents: write

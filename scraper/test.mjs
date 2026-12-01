@@ -1,6 +1,6 @@
 // Test dell'estrazione. Uso: node scraper/test.mjs
 import assert from "node:assert/strict";
-import { extract, parsePrice, robotsAllows } from "./extract.mjs";
+import { extract, findEan, parsePrice, robotsAllows } from "./extract.mjs";
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("✓", name); };
@@ -69,6 +69,15 @@ t("robots.txt: regole per * e per il nostro bot", () => {
   const ko = robotsAllows("User-agent: ScontoVeroBot\nDisallow: /\n\nUser-agent: *\nDisallow:", "ScontoVeroBot");
   assert.equal(ko("/qualsiasi"), false);
   assert.equal(robotsAllows("User-agent: *\nDisallow:", "ScontoVeroBot")("/x"), true);
+});
+
+t("EAN: da JSON-LD, con controllo della cifra finale", () => {
+  const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+  assert.equal(findEan(ld({ "@type": "Product", gtin13: "5025155136195" })), "5025155136195");
+  assert.equal(findEan(ld({ "@type": "Product", gtin12: "711719577171" })), "0711719577171");
+  assert.equal(findEan(ld({ "@type": "Product", gtin13: "5025155136196" })), null); // cifra di controllo sbagliata
+  assert.equal(findEan(`var dl={"ean":"5025155099421"}`), "5025155099421");
+  assert.equal(findEan("<p>niente</p>"), null);
 });
 
 console.log(`\n${n} test superati`);

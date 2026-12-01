@@ -98,7 +98,7 @@ async function main() {
   for (const p of list) {
     const r = await readProduct(p);
     const negozio = p.negozio || new URL(p.url).hostname.replace(/^www\./, "");
-    console.log(`${r.ok ? "✓" : "✗"} ${p.id.padEnd(30)} ${r.ok ? `${r.price} €${r.was ? ` (barrato ${r.was} €)` : ""} [${r.method}]` : r.errore}`);
+    console.log(`${r.ok ? "✓" : "✗"} ${p.id.padEnd(30)} ${r.ok ? `${r.price} €${r.was ? ` (barrato ${r.was} €)` : ""} [${r.method}]${r.ean ? ` EAN ${r.ean}` : ""}` : r.errore}`);
     esiti.push({ id: p.id, ok: r.ok, errore: r.errore || null });
     if (DRY) continue;
 
@@ -108,6 +108,7 @@ async function main() {
     rec.negozio = negozio;
     rec.url = p.url;
     rec.categoria = p.categoria || rec.categoria || null;
+    if (r.ok && r.ean) rec.ean = r.ean;
     rec.ultimoTentativo = { data: day, ok: r.ok, errore: r.errore || null };
     if (r.ok) {
       rec.punti = rec.punti.filter((x) => x.d !== day);
@@ -128,7 +129,11 @@ async function main() {
     if (rec && (active.has(rec.id) || inCfg || ONLY)) all.push(rec);
   }
   const okCount = esiti.filter((e) => e.ok).length;
-  await writeFile(path.join(DATA, "index.json"), JSON.stringify({ aggiornato: new Date().toISOString(), giorno: day, prodotti: all }) + "\n");
+  // link di affiliazione attivi (negozi.json): il sito li usa al posto del link diretto
+  const negCfg = await readJson(path.join(ROOT, "negozi.json"), {});
+  const affiliati = {};
+  for (const [nome, v] of Object.entries(negCfg)) if (!nome.startsWith("_") && v && /\{url\}/.test(v.affiliato || "")) affiliati[nome] = v.affiliato;
+  await writeFile(path.join(DATA, "index.json"), JSON.stringify({ aggiornato: new Date().toISOString(), giorno: day, affiliati, prodotti: all }) + "\n");
   const stato = { aggiornato: new Date().toISOString(), giorno: day, letti: okCount, falliti: esiti.length - okCount, esiti };
   await writeFile(path.join(DATA, "stato.json"), JSON.stringify(stato, null, 1) + "\n");
   console.log(`Fatto: ${okCount}/${esiti.length} letture riuscite.`);

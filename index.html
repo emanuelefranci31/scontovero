@@ -302,7 +302,7 @@ footer p{margin:0 0 8px}
 <footer>
   <div class="wrap">
     <p><a href="#segnala" id="open-segnala">Segnala un prodotto o un errore</a></p>
-    <p>ScontoVero · non affiliato con i negozi citati · i marchi appartengono ai rispettivi titolari.</p>
+    <p>ScontoVero è un progetto indipendente. Alcuni link verso i negozi possono essere link di affiliazione: se compri, il negozio ci riconosce una piccola commissione, senza costi per te. I verdetti non dipendono mai da questo. I marchi appartengono ai rispettivi titolari.</p>
     <p>Privacy: questo sito non usa cookie né strumenti di tracciamento. I messaggi inviati con il modulo "Segnala" sono conservati solo per gestire la richiesta.</p>
   </div>
 </footer>
@@ -411,14 +411,14 @@ const DEMO=[
 ];
 
 // ---------- dati reali ----------
-let REAL=[]; let filter="tutti"; let query=""; let selected=null;
+let REAL=[]; let AFF={}; let filter="tutti"; let query=""; let selected=null;
 function fromRecord(r,endDay){
   const pts=(r.punti||[]).filter(x=>x&&x.d&&x.p>0).map(x=>({date:parseISO(x.d),price:+x.p,was:x.b?+x.b:null,disp:x.disp||null})).filter(x=>x.date).sort((a,b)=>a.date-b.date);
   const end=endDay&&pts.length&&endDay>pts[pts.length-1].date?endDay:(pts.length?pts[pts.length-1].date:null);
   const series=pts.length?dailyFromChanges(pts,end):[];
   const last=pts[pts.length-1];
   const was=last&&last.was?last.was:null;
-  return {id:r.id,name:r.nome||r.id,shop:r.negozio||"",url:r.url,cat:r.categoria,series,was,a:analyze(series,was),table:pts,lastTry:r.ultimoTentativo||null,disp:last?last.disp:null,lastRead:last?last.date:null};
+  return {id:r.id,name:r.nome||r.id,shop:r.negozio||"",url:r.url,ean:r.ean||null,cat:r.categoria,series,was,a:analyze(series,was),table:pts,lastTry:r.ultimoTentativo||null,disp:last?last.disp:null,lastRead:last?last.date:null};
 }
 
 async function load(){
@@ -428,6 +428,7 @@ async function load(){
     if(!res.ok) throw new Error(res.status);
     const j=await res.json();
     const endDay=parseISO(j.giorno);
+    AFF=j.affiliati||{};
     REAL=(j.prodotti||[]).map(r=>fromRecord(r,endDay)).filter(p=>p.series.length); // i prodotti mai letti restano solo in data/stato.json
     const when=j.aggiornato?new Date(j.aggiornato):null;
     const fresh=when&&(Date.now()-when)<36*3600e3;
@@ -496,6 +497,14 @@ $("sheet-x").onclick=()=>sheet.close();
 sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close();});
 sheet.addEventListener("close",()=>{selected=null; if(/^#p=/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search);});
 
+// ---------- link ai negozi (affiliati se attivi) ----------
+const shopLink=p=>{const t=AFF[p.shop];return t&&p.url?t.replace("{url}",encodeURIComponent(p.url)):p.url;};
+const isAff=p=>!!(AFF[p.shop]&&p.url);
+function sameProduct(p){
+  if(!p.ean) return [];
+  return REAL.filter(x=>x.ean===p.ean).sort((a,b)=>a.a.now-b.a.now);
+}
+
 // ---------- dettaglio ----------
 function renderDetail(p){
   const a=p.a, v=a.verdict, el=$("detail");
@@ -523,9 +532,16 @@ function renderDetail(p){
     <details><summary>Vedi i dati in tabella</summary><div class="tbl-scroll"><table><thead><tr><th>${p.demo||p.custom?"Dal":"Data"}</th><th>Prezzo</th>${p.demo||p.custom?"":"<th>Barrato</th>"}</tr></thead><tbody>
       ${[...p.table].sort((x,y)=>y.date-x.date).map(h=>`<tr><td>${dFmtL(h.date)}</td><td>${eur(h.price)}</td>${p.demo||p.custom?"":`<td>${h.was?eur(h.was):"—"}</td>`}</tr>`).join("")}
     </tbody></table></div></details>`:""}
+    ${(()=>{const s=sameProduct(p);if(s.length<2)return "";const min=s[0].a.now;
+      return `<p class="chart-title" style="margin-top:16px">Lo stesso prodotto in altri negozi</p>
+      <div class="list" style="margin-top:6px">${s.map(x=>`<a class="item lv-${x.a.verdict.level}" href="${esc(shopLink(x))}" target="_blank" rel="nofollow noopener sponsored" style="text-decoration:none">
+        ${ICONS[x.a.verdict.level]}<span class="mid"><span class="name">${esc(x.shop)}${x.id===p.id?" · questo":""}</span><span class="line">${esc(x.a.verdict.title)}${x.a.now<=min+0.005?" · <strong>il più basso</strong>":""}</span></span>
+        <span class="right"><span class="now">${eur(x.a.now)}</span>${x.a.was&&x.a.was>x.a.now?`<span class="was">${eur(x.a.was)}</span>`:""}</span></a>`).join("")}</div>
+      <p class="hint">Confrontiamo i prodotti con lo stesso codice a barre (EAN).</p>`;})()}
     <p class="meta">${tryInfo}${p.lastRead?`Ultimo prezzo letto il ${dFmtL(p.lastRead)}. `:""}${p.disp?"Disponibilità: "+esc(p.disp)+". ":""}${p.demo?"Dati dimostrativi.":""}</p>
+    ${isAff(p)?`<p class="hint">Link affiliato: se compri, ${esc(p.shop)} ci riconosce una piccola commissione, senza costi per te. Il verdetto non cambia.</p>`:""}
     <div class="actions">
-      ${p.url?`<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="nofollow noopener sponsored">Vai al negozio</a>`:""}
+      ${p.url?`<a class="btn primary" href="${esc(shopLink(p))}" target="_blank" rel="nofollow noopener sponsored">Vai al negozio</a>`:""}
       <button class="btn" type="button" id="share">Condividi</button>
     </div>`;
   if(!sheet.open) sheet.showModal();
