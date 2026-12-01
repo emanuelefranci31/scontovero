@@ -75,6 +75,7 @@ h2{font-size:22px;letter-spacing:-.01em;margin:0 0 4px}
 .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
 .chip .c{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
 .search{flex:1 1 220px;max-width:320px;margin-left:auto}
+@media (max-width:560px){.search{max-width:none;margin-left:0;flex-basis:100%}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%;transition:border-color .15s}
 .card:hover{border-color:var(--accent)}
@@ -161,6 +162,27 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-
 .how p{margin:0;color:var(--text-2);font-size:14px}
 .demo-note{font-size:13px;color:var(--text-2);background:var(--warning-bg);border-radius:10px;padding:10px 12px;margin-bottom:14px}
 .hidden{display:none!important}
+/* elenco compatto */
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--border);border-left:5px solid var(--neutral);border-radius:12px;padding:12px 14px}
+.item:hover{border-color:var(--accent)}
+.item.lv-good{border-left-color:var(--good)} .item.lv-warning{border-left-color:var(--warning)} .item.lv-serious{border-left-color:var(--serious)} .item.lv-critical{border-left-color:var(--critical)} .item.lv-neutral{border-left-color:var(--neutral)}
+.item>svg{width:22px;height:22px;flex:none}
+.item.lv-good>svg{color:var(--good)} .item.lv-warning>svg{color:var(--warning)} .item.lv-serious>svg{color:var(--serious)} .item.lv-critical>svg{color:var(--critical)} .item.lv-neutral>svg{color:var(--neutral)}
+.item .mid{flex:1;min-width:0}
+.item .name{font-weight:600;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .line{display:block;font-size:14px;color:var(--text-2);line-height:1.35;margin-top:2px}
+.item .vt{font-weight:600;color:var(--text)}
+.item .right{text-align:right;flex:none}
+.item .now{display:block;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.item .was{display:block;font-size:13px;color:var(--text-2);text-decoration:line-through;font-variant-numeric:tabular-nums}
+/* dettaglio in finestra */
+dialog.sheet{border:0;padding:20px;width:min(760px,100%);max-width:100%;max-height:92vh;border-radius:16px;background:var(--surface);color:var(--text);overflow:auto}
+dialog.sheet::backdrop{background:rgba(0,0,0,.55)}
+@media (max-width:640px){dialog.sheet{margin:auto 0 0;border-radius:16px 16px 0 0;max-height:90vh;padding:16px}}
+body:has(dialog[open]){overflow:hidden}
+.sheet .x{position:sticky;top:0;float:right;margin:-6px -6px 0 8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:16px;cursor:pointer;z-index:2}
+.sheet .detail-head{padding-right:8px}
 footer{border-top:1px solid var(--border);margin-top:40px;padding:24px 0 40px;color:var(--text-3);font-size:13px}
 footer p{margin:0 0 8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
@@ -175,9 +197,8 @@ footer p{margin:0 0 8px}
       ScontoVero
     </a>
     <nav class="top">
-      <a href="#offerte" class="hide-s">Offerte</a>
-      <a href="#verifica">Verifica</a>
-      <a href="#come-funziona" class="hide-s">Come funziona</a>
+      <a href="#offerte">Prodotti</a>
+      <a href="#come-funziona">Come funziona</a>
     </nav>
   </div>
 </header>
@@ -213,69 +234,11 @@ footer p{margin:0 0 8px}
       <div id="chips" style="display:flex;flex-wrap:wrap;gap:8px"></div>
       <input class="search" id="search" type="search" placeholder="Cerca prodotto o negozio" aria-label="Cerca prodotto o negozio">
     </div>
-    <div class="grid" id="cards"></div>
+    <div class="list" id="cards"></div>
     <div class="empty hidden" id="empty"></div>
   </section>
 
-  <section id="dettaglio" aria-live="polite">
-    <div class="panel hidden" id="detail"></div>
-  </section>
-
-  <section id="esempi">
-    <details id="demo-box">
-      <summary><strong>Esempi dimostrativi</strong>: i casi tipici di sconto finto e gonfiato</summary>
-      <div class="demo-note" style="margin-top:12px">⚠️ Prodotti e negozi inventati, servono solo a mostrare come funziona il controllo.</div>
-      <div class="grid" id="demo-cards"></div>
-    </details>
-  </section>
-
-  <div class="ad" role="complementary" aria-label="Spazio pubblicitario">Spazio pubblicitario</div>
-
-  <section id="verifica">
-    <h2>Verifica un'offerta</h2>
-    <p class="sub">Hai uno storico prezzi? Incollalo qui (anche solo le date in cui il prezzo è cambiato) e controlla lo sconto.</p>
-    <form class="panel" id="form" novalidate>
-      <div class="field">
-        <label for="f-name">Nome prodotto (facoltativo)</label>
-        <input id="f-name" placeholder="Es. Cuffie Bluetooth XYZ">
-      </div>
-      <div class="field">
-        <label for="f-hist">Storico prezzi: una riga per cambio prezzo, nel formato <code>AAAA-MM-GG;prezzo</code></label>
-        <textarea id="f-hist" spellcheck="false"></textarea>
-        <div class="hint">Ogni prezzo vale dalla sua data fino al cambio successivo. Va bene anche la virgola decimale (es. 79,90).</div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="f-now">Prezzo in offerta (€)</label>
-          <input id="f-now" inputmode="decimal" placeholder="Es. 79,90">
-          <div class="hint">Vuoto = ultimo prezzo dello storico</div>
-        </div>
-        <div class="field">
-          <label for="f-was">Prezzo barrato mostrato (€)</label>
-          <input id="f-was" inputmode="decimal" placeholder="Es. 119,90">
-          <div class="hint">Oppure lo sconto % qui accanto</div>
-        </div>
-        <div class="field">
-          <label for="f-pct">Sconto dichiarato (%)</label>
-          <input id="f-pct" inputmode="decimal" placeholder="Es. 33">
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label for="f-start">Inizio promozione</label>
-          <input id="f-start" type="date">
-          <div class="hint">Vuoto = calcolata dallo storico</div>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn primary" type="submit">Verifica lo sconto</button>
-        <button class="btn" type="button" id="f-example">Carica un esempio</button>
-      </div>
-      <div class="err" id="f-err" role="alert"></div>
-    </form>
-  </section>
-
-  <section id="segnala">
+  <section id="segnala" class="hidden">
     <h2>Segnala un prodotto</h2>
     <p class="sub">Vuoi che seguiamo un prodotto? Incolla il link alla pagina del negozio. Se sei un negozio e vuoi scriverci, usa lo stesso modulo.</p>
     <form class="panel" id="suggest" name="segnalazioni" method="POST" data-netlify="true" netlify-honeypot="campo-bot">
@@ -309,6 +272,11 @@ footer p{margin:0 0 8px}
       <div class="step"><div class="num">2</div><h4>Guardiamo i 30 giorni prima della promo</h4><p>Il prezzo più basso di quel periodo è l'unico riferimento valido per calcolare lo sconto.</p></div>
       <div class="step"><div class="num">3</div><h4>Confrontiamo con quanto dichiarato</h4><p>Se il prezzo barrato è più alto di quel minimo, lo sconto mostrato è gonfiato.</p></div>
     </div>
+    <details id="demo-box">
+    <summary><strong>Esempi dimostrativi</strong>: i casi tipici di sconto finto e gonfiato</summary>
+    <div class="demo-note" style="margin-top:12px">⚠️ Prodotti e negozi inventati, servono solo a mostrare come funziona il controllo.</div>
+    <div class="list" id="demo-cards"></div>
+    </details>
     <details>
       <summary>Casi particolari e limiti</summary>
       <ul>
@@ -326,8 +294,14 @@ footer p{margin:0 0 8px}
   </section>
 </main>
 
+<dialog class="sheet" id="sheet" aria-labelledby="detail-title">
+  <button class="x" type="button" id="sheet-x" aria-label="Chiudi">✕</button>
+  <div id="detail"></div>
+</dialog>
+
 <footer>
   <div class="wrap">
+    <p><a href="#segnala" id="open-segnala">Segnala un prodotto o un errore</a></p>
     <p>ScontoVero · non affiliato con i negozi citati · i marchi appartengono ai rispettivi titolari.</p>
     <p>Privacy: questo sito non usa cookie né strumenti di tracciamento. I messaggi inviati con il modulo "Segnala" sono conservati solo per gestire la richiesta.</p>
   </div>
@@ -467,28 +441,27 @@ async function load(){
   render();
   const m=/#p=([\w-]+)/.exec(location.hash);
   const pick=m&&[...REAL,...DEMO].find(p=>p.id===m[1]);
-  if(pick){ if(pick.demo)$("demo-box").open=true; select(pick,false); }
-  else if(!REAL.length){ $("demo-box").open=true; select(DEMO[1],false); }
+  if(pick) select(pick);
+  if(location.hash==="#segnala") openSuggest();
 }
 
 // ---------- elenco ----------
-function cardLine(p){
-  const a=p.a, lv=a.verdict.level, g=n=>`${n} giorn${n===1?"o":"i"}`;
+function cardLine(p){ // frase breve sotto il nome
+  const a=p.a, lv=a.verdict.level;
   const claim=a.claimedPct>0.005?pa(a.claimedPct):null;
   if(!a.series.length) return "In attesa della prima lettura";
-  if(a.covered&&a.realPct!=null) return claim?`Il negozio dice -${claim}, in realtà ${a.realPct>0.005?"-"+pa(a.realPct):"nessuno sconto"}`:(a.realPct>0.005?`Sceso del ${pa(a.realPct)} rispetto al mese prima`:`Prezzo seguito da ${g(a.series.length)}`);
-  if(lv==="warning"&&claim) return a.start?`Il negozio dice -${claim}. La promo è iniziata prima che lo seguissimo`:`Il negozio dice -${claim}. Verdetto dal ${dFmt(addDays(a.series[0].date,30))}`;
-  if(lv==="warning"&&a.start) return `Prezzo cambiato il ${dFmt(a.start)}: lo seguiamo da ${g(a.series.length)}`;
-  return `Prezzo seguito da ${g(a.series.length)}`;
+  if(a.covered&&a.realPct!=null&&claim) return `Dice -${claim}, in realtà ${a.realPct>0.005?"-"+pa(a.realPct):"0%"}`;
+  if(a.covered&&a.realPct>0.005) return `Sceso del ${pa(a.realPct)} sul mese prima`;
+  if(lv==="warning"&&claim) return a.start?`Dice -${claim} · promo già in corso`:`Dice -${claim} · verdetto dal ${dFmt(addDays(a.series[0].date,30))}`;
+  if(lv==="warning"&&a.start) return `Prezzo cambiato il ${dFmt(a.start)}`;
+  return "";
 }
 function cardHTML(p){
-  const a=p.a;
-  return `<button class="card lv-${a.verdict.level}" data-id="${esc(p.id)}" aria-pressed="${selected&&selected.id===p.id}">
-    ${badge(a.verdict)}
-    <div class="shop">${esc(p.shop)}</div>
-    <div class="name">${esc(p.name)}</div>
-    <div class="prices"><span class="now">${eur(a.now)}</span>${a.was&&a.was>a.now?`<span class="was">${eur(a.was)}</span>`:""}</div>
-    <div class="claim">${esc(cardLine(p))}</div>
+  const a=p.a, v=a.verdict;
+  return `<button class="item lv-${v.level}" data-id="${esc(p.id)}">
+    ${ICONS[v.level]}
+    <span class="mid"><span class="name">${esc(p.name)}</span><span class="line"><span class="vt">${esc(v.title)}</span> · ${esc(p.shop)}</span>${cardLine(p)?`<span class="line">${esc(cardLine(p))}</span>`:""}</span>
+    <span class="right"><span class="now">${eur(a.now)}</span>${a.was&&a.was>a.now?`<span class="was">${eur(a.was)}</span>`:""}</span>
   </button>`;
 }
 const FILTERS=[["tutti","Tutti",()=>true],["critical","Sconti finti",p=>p.a.verdict.level==="critical"],["serious","Gonfiati",p=>p.a.verdict.level==="serious"],["good","Veri",p=>p.a.verdict.level==="good"],["warning","In verifica",p=>p.a.verdict.level==="warning"]];
@@ -510,24 +483,26 @@ function render(){
 $("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;filter=c.dataset.f;render();});
 $("search").addEventListener("input",e=>{query=e.target.value.trim();render();});
 document.addEventListener("click",e=>{
-  const c=e.target.closest(".card"); if(!c)return;
+  const c=e.target.closest(".item"); if(!c)return;
   const p=[...REAL,...DEMO].find(x=>x.id===c.dataset.id); if(p) select(p,true);
 });
 
-function select(p,scroll){
-  selected=p; render(); renderDetail(p);
+function select(p){
+  selected=p; renderDetail(p);
   history.replaceState(null,"","#p="+p.id);
-  if(scroll) $("dettaglio").scrollIntoView({behavior:"smooth",block:"start"});
 }
+const sheet=$("sheet");
+$("sheet-x").onclick=()=>sheet.close();
+sheet.addEventListener("click",e=>{if(e.target===sheet)sheet.close();});
+sheet.addEventListener("close",()=>{selected=null; if(/^#p=/.test(location.hash)) history.replaceState(null,"",location.pathname+location.search);});
 
 // ---------- dettaglio ----------
 function renderDetail(p){
-  const a=p.a, v=a.verdict, el=$("detail"); el.classList.remove("hidden");
+  const a=p.a, v=a.verdict, el=$("detail");
   const tryInfo=p.lastTry&&!p.lastTry.ok?`Ultima lettura non riuscita (${esc(p.lastTry.data)}): ${esc(p.lastTry.errore||"errore")}. `:"";
   el.innerHTML=`
     <div class="detail-head">
-      <div><div class="shop">${esc(p.shop||"Verifica personale")}${p.cat?" · "+esc(p.cat):""}</div><h3>${esc(p.name||"Prodotto")}</h3></div>
-      ${badge(v)}
+      <div><div class="shop">${esc(p.shop||"Verifica personale")}${p.cat?" · "+esc(p.cat):""}</div><h3 id="detail-title">${esc(p.name||"Prodotto")}</h3></div>
     </div>
     <div class="verdict b-${v.level}">${ICONS[v.level]}<div><strong>${esc(v.title)}</strong><p>${esc(v.text)}</p></div></div>
     ${a.series.length?`
@@ -552,8 +527,9 @@ function renderDetail(p){
     <div class="actions">
       ${p.url?`<a class="btn primary" href="${esc(p.url)}" target="_blank" rel="nofollow noopener sponsored">Vai al negozio</a>`:""}
       <button class="btn" type="button" id="share">Condividi</button>
-      <a class="btn" href="#offerte">Torna ai prodotti</a>
     </div>`;
+  if(!sheet.open) sheet.showModal();
+  el.scrollTop=0; sheet.scrollTop=0;
   if(a.series.length) drawChart(a);
   $("share").onclick=()=>{
     const url=location.href;
@@ -609,34 +585,6 @@ function drawChart(a){
 function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw||1)));const n=raw/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p;}
 let rz; window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>lastA&&$("chart")&&drawChart(lastA),120);});
 
-// ---------- verifica manuale ----------
-$("f-example").onclick=()=>{
-  const f=DEMO[1];
-  $("f-name").value="Esempio: "+f.name;
-  $("f-hist").value=f.table.map(h=>iso(h.date)+";"+h.price.toFixed(2).replace(".",",")).join("\n");
-  $("f-now").value=""; $("f-was").value="119,90"; $("f-pct").value=""; $("f-start").value=""; $("f-err").textContent="";
-};
-$("form").addEventListener("submit",e=>{
-  e.preventDefault(); $("f-err").textContent="";
-  const lines=$("f-hist").value.split(/\n+/).map(l=>l.trim()).filter(Boolean);
-  const ch=[],bad=[];
-  lines.forEach((l,i)=>{const [ds,ps]=l.split(/[;\t]/);const d=parseISO(ds),pr=num(ps);if(!d||!(pr>0))bad.push(i+1);else ch.push({date:d,price:pr});});
-  if(bad.length){$("f-err").textContent=`Righe non valide: ${bad.join(", ")}. Usa il formato AAAA-MM-GG;prezzo.`;return;}
-  if(!ch.length){$("f-err").textContent="Inserisci almeno una riga di storico.";return;}
-  const now=num($("f-now").value),was=num($("f-was").value),pc=num($("f-pct").value);
-  if(!isNaN(now)&&!(now>0)){$("f-err").textContent="Il prezzo in offerta non è valido.";return;}
-  const start=$("f-start").value?parseISO($("f-start").value):null;
-  ch.sort((a,b)=>a.date-b.date);
-  const lastD=ch[ch.length-1].date, end=lastD>TODAY?lastD:TODAY;
-  // se il prezzo in offerta è diverso dall'ultimo dello storico, vale da oggi
-  if(!isNaN(now)&&!start&&Math.abs(ch[ch.length-1].price-now)>0.005){ if(+lastD>=+end) ch.pop(); ch.push({date:end,price:now}); }
-  const series=dailyFromChanges(ch,end);
-  const p={id:"verifica",custom:true,name:$("f-name").value.trim()||"La tua verifica",shop:"Verifica personale",series,table:ch,
-    a:analyze(series,isNaN(was)?null:was,{now:isNaN(now)?null:now,claimedPct:isNaN(pc)?null:pc,start,demo:true})};
-  selected=p; render(); renderDetail(p); history.replaceState(null,"","#verifica");
-  $("dettaglio").scrollIntoView({behavior:"smooth",block:"start"});
-});
-
 // ---------- segnalazioni (Netlify Forms) ----------
 $("suggest").addEventListener("submit",async e=>{
   e.preventDefault(); const out=$("s-out"); out.className=""; out.textContent="";
@@ -674,11 +622,15 @@ $("finder").addEventListener("submit",e=>{
     ?`Questo prodotto di <strong>${esc(shops.get(host))}</strong> non lo seguiamo ancora. Chiedici di aggiungerlo: da quel momento registriamo il prezzo ogni mattina e dopo 30 giorni ti diciamo se lo sconto è vero.`
     :`Per ora seguiamo solo ${esc(andList([...new Set(shops.values())]))}. Puoi comunque chiederci di aggiungere questo negozio.`;
   out.innerHTML=`<div class="panel"><p>${msg}</p><button class="btn primary" type="button" id="finder-ask">Chiedi di seguirlo</button></div>`;
-  $("finder-ask").onclick=()=>{
-    $("s-tipo").value="Prodotto da monitorare"; $("s-url").value=url;
-    $("segnala").scrollIntoView({behavior:"smooth",block:"start"});
-  };
+  $("finder-ask").onclick=()=>openSuggest(url);
 });
+
+function openSuggest(url){
+  const sec=$("segnala"); sec.classList.remove("hidden");
+  if(url){ $("s-tipo").value="Prodotto da monitorare"; $("s-url").value=url; }
+  sec.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("open-segnala").addEventListener("click",e=>{e.preventDefault();openSuggest();history.replaceState(null,"","#segnala");});
 
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200);}
 
