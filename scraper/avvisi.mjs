@@ -67,7 +67,11 @@ async function invia(testo, tentativo = 1) {
     throw new Error(`rete: ${e.cause?.code || e.cause?.message || e.message}`);
   }
   const j = await r.json().catch(() => ({}));
-  if (!j.ok) throw new Error(`Telegram: ${j.description || r.status}`);
+  if (!j.ok) {
+    // diagnosi: a quale bot appartiene il token (lo username non è segreto)
+    const me = await fetch(`https://api.telegram.org/bot${TOKEN}/getMe`).then((x) => x.json()).catch(() => ({}));
+    throw new Error(`Telegram: ${j.description || r.status} · il token è del bot @${me.result?.username || "?"} · canale ${CHAT}`);
+  }
 }
 
 const BENVENUTO = [
