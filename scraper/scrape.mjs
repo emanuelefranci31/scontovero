@@ -126,7 +126,9 @@ async function main() {
   for (const f of (await readdir(PROD_DIR)).filter((f) => f.endsWith(".json")).sort()) {
     const rec = await readJson(path.join(PROD_DIR, f), null);
     const inCfg = (cfg.prodotti || []).some((p) => (p.id || slug(p.nome || "")) === rec?.id && p.attivo !== false);
-    if (rec && (active.has(rec.id) || inCfg || ONLY)) all.push(rec);
+    // prodotti dai feed di affiliazione (scraper/feed.mjs): restano finché il feed li riporta (7 giorni di tolleranza)
+    const daFeed = rec?.fonte === "feed" && rec.ultimoTentativo?.data >= new Date(Date.now() - 7 * 86400e3).toISOString().slice(0, 10);
+    if (rec && (active.has(rec.id) || inCfg || daFeed || ONLY)) all.push(rec);
   }
   const okCount = esiti.filter((e) => e.ok).length;
   // link di affiliazione attivi (negozi.json): il sito li usa al posto del link diretto

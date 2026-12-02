@@ -1,6 +1,9 @@
 // Test dell'estrazione. Uso: node scraper/test.mjs
 import assert from "node:assert/strict";
+import { Readable } from "node:stream";
 import { extract, findEan, parsePrice, robotsAllows } from "./extract.mjs";
+import { leggiFeed, normEan, num } from "./feed.mjs";
+import { calo } from "./avvisi.mjs";
 
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log("✓", name); };
@@ -78,6 +81,38 @@ t("EAN: da JSON-LD, con controllo della cifra finale", () => {
   assert.equal(findEan(ld({ "@type": "Product", gtin13: "5025155136196" })), null); // cifra di controllo sbagliata
   assert.equal(findEan(`var dl={"ean":"5025155099421"}`), "5025155099421");
   assert.equal(findEan("<p>niente</p>"), null);
+});
+
+t("Avvisi: calo sotto il minimo dei 30 giorni", () => {
+  const pts = [{ d: "2026-11-01", p: 300 }, { d: "2026-11-20", p: 280 }, { d: "2026-12-10", p: 299 }];
+  assert.equal(calo([...pts, { d: "2026-12-15", p: 279 }], "2026-12-15"), null); // -0,4%: troppo poco
+  const c = calo([...pts, { d: "2026-12-15", p: 249 }], "2026-12-15");
+  assert.equal(c.min, 280); assert.equal(c.dal, null);
+  // fuori finestra: il 200 di ottobre non conta, conta il prezzo in vigore all'inizio (300)
+  const c2 = calo([{ d: "2026-10-01", p: 200 }, { d: "2026-10-20", p: 300 }, { d: "2026-12-15", p: 250 }], "2026-12-15");
+  assert.equal(c2.min, 300);
+  assert.equal(calo([{ d: "2026-12-10", p: 300 }, { d: "2026-12-12", p: 200 }], "2026-12-12"), null); // storico < 7 giorni
+  assert.equal(calo([{ d: "2026-11-01", p: 300 }, { d: "2026-12-12", p: 200 }], "2026-12-13"), null); // non letto oggi
+  const c3 = calo([{ d: "2026-12-01", p: 300 }, { d: "2026-12-12", p: 200 }], "2026-12-12");
+  assert.equal(c3.dal, "2026-12-01"); // storico più corto di 30 giorni
+});
+
+t("Feed: numeri ed EAN", () => {
+  assert.equal(num("1099.00"), 1099); assert.equal(num("1.099,90"), 1099.9); assert.equal(num("EUR 49,9"), 49.9); assert.equal(num(""), null);
+  assert.equal(normEan("0195949689673"), "0195949689673"); assert.equal(normEan("711719577171"), "0711719577171");
+  assert.equal(normEan("195949689674"), null);
+});
+
+const csv = 'product_name|search_price|product_price_old|ean|merchant_deep_link|in_stock\r\n' +
+  '"AirPods 4 ""ANC"""|139.00|179.00|0195949689673|https://negozio.it/a|1\r\n' +
+  '"Variante, cara"|149.00||195949689673|https://negozio.it/b|1\r\n' +
+  'Altro|10.00||5025155136195|https://negozio.it/c|0\r\n';
+const res = await leggiFeed(Readable.from([csv.slice(0, 50), csv.slice(50)]), new Set(["0195949689673"]));
+t("Feed: CSV con separatore |, virgolette e varianti con lo stesso EAN", () => {
+  assert.equal(res.righe, 3);
+  assert.equal(res.trovati.size, 1);
+  const a = res.trovati.get("0195949689673");
+  assert.equal(a.price, 139); assert.equal(a.was, 179); assert.equal(a.name, 'AirPods 4 "ANC"'); assert.equal(a.url, "https://negozio.it/a");
 });
 
 console.log(`\n${n} test superati`);

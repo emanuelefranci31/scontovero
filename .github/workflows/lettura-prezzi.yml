@@ -28,10 +28,24 @@ jobs:
       - name: Test estrazione
         run: node scraper/test.mjs
 
+      - name: Leggi i feed di affiliazione
+        continue-on-error: true
+        run: node scraper/feed.mjs
+        env:
+          AWIN_FEEDS: ${{ secrets.AWIN_FEEDS }}
+
       - name: Leggi i prezzi
         run: node scraper/scrape.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Avvisi Telegram
+        continue-on-error: true
+        run: node scraper/avvisi.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
 
       - name: Salva i dati
         if: always()

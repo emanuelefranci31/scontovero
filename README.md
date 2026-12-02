@@ -115,3 +115,22 @@ node scraper/scrape.mjs --prova          # legge e stampa, senza salvare
 node scraper/scrape.mjs --solo id1,id2   # legge solo alcuni prodotti
 ```
 Richiede Node 20 o superiore, nessuna dipendenza da installare.
+
+## Avvisi su Telegram (`scraper/avvisi.mjs`)
+Dopo la lettura del giorno pubblica sul canale i prodotti scesi almeno del 3% sotto il minimo dei 30 giorni precedenti
+(serve almeno una settimana di storico; niente avviso se un altro negozio che seguiamo costa già meno; massimo 10 al giorno).
+1. Su Telegram apri @BotFather, comando `/newbot`, e copia il token.
+2. Crea un canale pubblico (es. `@scontovero_avvisi`) e aggiungi il bot come amministratore.
+3. Su GitHub: Settings → Secrets and variables → Actions → **Secrets**: `TELEGRAM_TOKEN` = token;
+   scheda **Variables**: `TELEGRAM_CHAT` = `@nome_del_canale`.
+Prova locale senza inviare: `node scraper/avvisi.mjs --prova`. Gli avvisi già inviati sono in `data/avvisi.json`.
+
+## Feed delle affiliazioni (`scraper/feed.mjs`)
+Legge i listini che i negozi danno agli affiliati (Awin, Create-a-Feed, formato CSV) e registra il prezzo
+dei prodotti che seguiamo già, abbinandoli per codice EAN. È il modo legale per aggiungere negozi che non si possono leggere
+dalle pagine (es. MediaWorld).
+1. In Awin: Toolbox → Create-a-Feed, lingua italiana, scegli il feed del negozio, colonne almeno
+   `product_name, search_price, product_price_old, ean, product_GTIN, merchant_deep_link, in_stock`, formato CSV, compressione gzip.
+2. Copia l'URL generato (contiene la tua chiave: non pubblicarlo).
+3. Su GitHub, Secret `AWIN_FEEDS`, una riga per negozio: `MediaWorld=https://productdata.awin.com/...`
+Prova locale con un file: `node scraper/feed.mjs --prova --file feed.csv.gz --negozio MediaWorld`.
