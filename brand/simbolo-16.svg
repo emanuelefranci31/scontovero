@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ScontoVero">
+<path d="M14 5H50V59L45.50 53.00L41.00 59.00L36.50 53.00L32.00 59.00L27.50 53.00L23.00 59.00L18.50 53.00L14.00 59.00Z" fill="#ffffff" stroke="#161616" stroke-width="5.5" stroke-linejoin="round"/>
+<path d="M22 23H42" stroke="#161616" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/>
+<path d="M19 26L45 19" stroke="#dc3c3d" stroke-width="5.5" stroke-linecap="round"/>
+<path d="M23.0 40.0L29.0 46.0L42.0 33.0" fill="none" stroke="#161616" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

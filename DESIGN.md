@@ -8,11 +8,17 @@ rosso = finto, arancio = gonfiato, verde = vero, giallo = in verifica, grigio = 
 Se un elemento è colorato, deve dire qualcosa sul prezzo. Niente colori decorativi.
 
 ## Logo
-- Simbolo: uno scontrino con la spunta, dentro un quadrato nero con angoli arrotondati (raggio 15 su 64).
-  Su sfondo scuro il simbolo si inverte da solo (usa `var(--text)` e `var(--bg)`).
-- Scritta: "ScontoVero" in Archivo 900, larghezza 88%, spaziatura -0.02em.
-- A 16 px (scheda del browser) si toglie la riga in alto e la spunta diventa più spessa.
-- File: `logo-512.png` (quadrato), `icona-180.png` (schermata Home di iPhone), favicon SVG dentro `index.html`.
+Rifatto il 2/12/2026 partendo da una proposta generata dall'utente: **lo scontrino è il logo**.
+- **Logo completo** (`brand/logo-completo.svg`, versione scura `-scuro`): scontrino con bordo strappato, "SCONTO VERO",
+  prezzo barrato in rosso (49,99 €), prezzo vero con la spunta (39,99 €) e freccia verso il basso.
+  Per anteprime, social, volantini: mai sotto i 100 px di larghezza, altrimenti le scritte non si leggono.
+- **Simbolo** (`brand/simbolo.svg`): lo stesso scontrino senza scritte: riga in alto, riga del prezzo barrata in rosso, spunta.
+  Per intestazione del sito, icona, immagine del canale. `brand/simbolo-16.svg` è la versione rinforzata per la scheda del browser.
+- **Orizzontale** (`brand/logo-orizzontale.svg`, `-scuro`): simbolo + "ScontoVero" in Archivo 900 stretto.
+- Le scritte nei file SVG sono già convertite in tracciati: si vedono uguali anche senza il carattere installato.
+- Il rosso nel logo è il prezzo barrato, cioè lo sconto da verificare: resta coerente con la regola "il colore è il verdetto".
+- PNG pronti: `icona-180.png` (iPhone), `logo-512.png` e `brand/telegram-640.png` (immagine del canale), `og.png` (anteprima dei link).
+- I file si rigenerano con lo script `logo.py` (fontTools), se serve cambiare qualcosa.
 
 ## Colori
 | Ruolo | Chiaro | Scuro |
@@ -35,7 +41,7 @@ Il bottone principale è nero con testo bianco (in scuro: chiaro con testo nero)
 ## Componenti
 - Riga prodotto: bordo sottile su tutti i lati, icona del verdetto a sinistra, verdetto come etichetta colorata tenue. Niente barre colorate sul lato.
 - Grafico: prezzo = linea piena color inchiostro; prezzo barrato = tratteggio grigio; minimo 30 giorni = puntini.
-- Anteprima link (`og.png`): titolo a sinistra, scontrino d'**esempio** a destra con timbro "FINTO".
+- Anteprima link (`og.png`): logo orizzontale e titolo a sinistra, logo completo a destra.
 - Niente animazioni, a parte i passaggi di colore al passaggio del mouse.
 
 ## Dove usarlo
