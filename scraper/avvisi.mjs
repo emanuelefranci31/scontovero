@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = (process.env.SITE_URL || "https://scontovero.netlify.app").replace(/\/$/, "");
-const TOKEN = process.env.TELEGRAM_TOKEN || "";
-const CHAT = process.env.TELEGRAM_CHAT || "";
+const TOKEN = (process.env.TELEGRAM_TOKEN || "").trim();
+const CHAT = (process.env.TELEGRAM_CHAT || "").trim();
 const DRY = process.argv.includes("--prova") || !TOKEN || !CHAT;
 const MIN_CALO = 0.03;   // almeno -3% sul minimo precedente
 const MAX_AL_GIORNO = 10; // per non intasare il canale
@@ -54,11 +54,18 @@ function messaggio(rec, c, tutti) {
   return righe.join("\n");
 }
 
-async function invia(testo) {
-  const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+async function invia(testo, tentativo = 1) {
+  if (!/^\d+:[\w-]{30,}$/.test(TOKEN)) throw new Error("TELEGRAM_TOKEN non ha il formato atteso (numero:codice): ricopialo da BotFather");
+  let r;
+  try {
+    r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: CHAT, text: testo, parse_mode: "HTML", link_preview_options: { is_disabled: true } }),
   });
+  } catch (e) {
+    if (tentativo < 3) { await new Promise((ok) => setTimeout(ok, 5000)); return invia(testo, tentativo + 1); }
+    throw new Error(`rete: ${e.cause?.code || e.cause?.message || e.message}`);
+  }
   const j = await r.json().catch(() => ({}));
   if (!j.ok) throw new Error(`Telegram: ${j.description || r.status}`);
 }
