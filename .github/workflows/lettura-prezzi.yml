@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 5 * * *"   # ogni giorno alle 05:17 UTC (06:17 in inverno, 07:17 in estate in Italia)
   workflow_dispatch:        # permette di avviarla a mano da GitHub > Actions
+    inputs:
+      benvenuto:
+        description: "Pubblica solo il messaggio di benvenuto sul canale Telegram"
+        type: boolean
+        default: false
   push:
     paths: ["prodotti.json", "negozi.json"] # quando cambi prodotti o link affiliati parte subito una lettura
 
@@ -25,21 +30,33 @@ jobs:
         with:
           node-version: 20
 
+      - name: Messaggio di benvenuto su Telegram
+        if: inputs.benvenuto
+        run: node scraper/avvisi.mjs --benvenuto
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+
       - name: Test estrazione
+        if: ${{ !inputs.benvenuto }}
         run: node scraper/test.mjs
 
       - name: Leggi i feed di affiliazione
+        if: ${{ !inputs.benvenuto }}
         continue-on-error: true
         run: node scraper/feed.mjs
         env:
           AWIN_FEEDS: ${{ secrets.AWIN_FEEDS }}
 
       - name: Leggi i prezzi
+        if: ${{ !inputs.benvenuto }}
         run: node scraper/scrape.mjs
         env:
           SITE_URL: ${{ vars.SITE_URL }}
 
       - name: Avvisi Telegram
+        if: ${{ !inputs.benvenuto }}
         continue-on-error: true
         run: node scraper/avvisi.mjs
         env:
@@ -48,7 +65,7 @@ jobs:
           TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
 
       - name: Salva i dati
-        if: always()
+        if: ${{ always() && !inputs.benvenuto }}
         run: |
           git config user.name "scontovero-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

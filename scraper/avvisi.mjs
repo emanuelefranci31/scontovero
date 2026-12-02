@@ -63,7 +63,21 @@ async function invia(testo) {
   if (!j.ok) throw new Error(`Telegram: ${j.description || r.status}`);
 }
 
+const BENVENUTO = [
+  "<b>Benvenuto su ScontoVero · Avvisi prezzi</b>",
+  "",
+  "Seguiamo ogni giorno i prezzi di Euronics, Unieuro ed Expert e ti scriviamo solo quando un prezzo scende davvero: almeno il 3% sotto il prezzo più basso dei 30 giorni prima.",
+  "",
+  "Niente sconti gonfiati, niente \"-50%\" su prezzi alzati la settimana prima. Al massimo qualche messaggio al giorno.",
+  "",
+  `Storico e verdetto di ogni prodotto: ${SITE}`,
+].join("\n");
+
 async function main() {
+  if (process.argv.includes("--benvenuto")) {
+    if (DRY) { console.log("(prova)\n" + BENVENUTO); return; }
+    await invia(BENVENUTO); console.log("✓ messaggio di benvenuto pubblicato"); return;
+  }
   const idx = await readJson(path.join(ROOT, "data", "index.json"), null);
   if (!idx) { console.log("Nessun indice dati: niente avvisi."); return; }
   const giorno = idx.giorno;
