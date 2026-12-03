@@ -8,6 +8,11 @@
   {
    "d": "2026-12-02",
    "p": 151
+  },
+  {
+   "d": "2026-12-03",
+   "p": 151,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple AirPods 4 con Active Noise Cancellation-White",
@@ -16,7 +21,7 @@
  "categoria": "Audio",
  "ean": "0195949689673",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }

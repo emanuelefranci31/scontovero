@@ -12,6 +12,10 @@
   {
    "d": "2026-12-02",
    "p": 249.9
+  },
+  {
+   "d": "2026-12-03",
+   "p": 249.9
   }
  ],
  "nome": "Sony PlayStation Portal",
@@ -19,7 +23,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/playstation-portal-remote-player-per-console-ps5-midnight-black/exp882533",
  "categoria": "Gaming",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  },

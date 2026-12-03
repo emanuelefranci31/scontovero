@@ -8,6 +8,11 @@
   {
    "d": "2026-12-02",
    "p": 889
+  },
+  {
+   "d": "2026-12-03",
+   "p": 889,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple iPad 11\" Wi-Fi 512GB (2025)-Blu",
@@ -16,7 +21,7 @@
  "categoria": "Informatica",
  "ean": "0195950088380",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }

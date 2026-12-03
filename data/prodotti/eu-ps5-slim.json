@@ -15,6 +15,11 @@
    "d": "2026-12-02",
    "p": 549,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-03",
+   "p": 549,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Sony PlayStation 5 Slim",
@@ -22,7 +27,7 @@
  "url": "https://www.euronics.it/gaming/playstation-5/console-ps5/sony-computer---console-playstation-5-%28model-group---slim%29/232012886.html",
  "categoria": "Gaming",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  },

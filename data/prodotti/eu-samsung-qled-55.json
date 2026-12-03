@@ -8,6 +8,11 @@
   {
    "d": "2026-12-02",
    "p": 499
+  },
+  {
+   "d": "2026-12-03",
+   "p": 499,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Samsung Smart TV Q-LED UHD 4K 55\" QE55Q8FAAUXZT-Titan Gray",
@@ -16,7 +21,7 @@
  "categoria": "TV",
  "ean": "8806097120667",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }

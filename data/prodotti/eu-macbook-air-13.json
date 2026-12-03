@@ -8,6 +8,11 @@
   {
    "d": "2026-12-02",
    "p": 1999
+  },
+  {
+   "d": "2026-12-03",
+   "p": 1999,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple MacBook Air 13\" M5 Core 10 CPU 10 GPU 24GB 1TB SSD-Celeste",
@@ -16,7 +21,7 @@
  "categoria": "Informatica",
  "ean": "0195950692662",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }

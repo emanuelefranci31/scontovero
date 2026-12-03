@@ -8,6 +8,10 @@
   {
    "d": "2026-12-02",
    "p": 617.9
+  },
+  {
+   "d": "2026-12-03",
+   "p": 620.9
   }
  ],
  "nome": "Samsung NEO Qled 4K Vision AI Smart TV 55\" QE55QN70HAUXZT, 2026",
@@ -16,7 +20,7 @@
  "categoria": "TV",
  "ean": "8806099101602",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }

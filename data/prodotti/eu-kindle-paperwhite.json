@@ -8,6 +8,11 @@
   {
    "d": "2026-12-02",
    "p": 209
+  },
+  {
+   "d": "2026-12-03",
+   "p": 209,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Amazon NUOVO KINDLE PAPERWHITE (16 GB)-Nero",
@@ -16,7 +21,7 @@
  "categoria": "Informatica",
  "ean": "0840268990992",
  "ultimoTentativo": {
-  "data": "2026-12-02",
+  "data": "2026-12-03",
   "ok": true,
   "errore": null
  }
