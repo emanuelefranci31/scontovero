@@ -17,6 +17,10 @@
    "d": "2026-12-03",
    "p": 249,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-04",
+   "p": 224
   }
  ],
  "nome": "Apple AirPods Pro 3",
@@ -24,7 +28,7 @@
  "url": "https://www.euronics.it/tv-e-audio/cuffie-e-auricolari/apple-airpods/apple---airpods-pro-3-bianco/252011697.html",
  "categoria": "Audio",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  },

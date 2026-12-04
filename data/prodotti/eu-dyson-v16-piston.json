@@ -17,6 +17,10 @@
    "d": "2026-12-03",
    "p": 699,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-04",
+   "p": 699
   }
  ],
  "nome": "Dyson V16 Piston Animal",
@@ -24,7 +28,7 @@
  "url": "https://www.euronics.it/elettrodomestici/pulizia--stiro-e-cucito/scope-elettriche/dyson---scopa-elettrica-v16-piston-animal/252010201.html",
  "categoria": "Pulizia casa",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  },

@@ -13,6 +13,10 @@
    "d": "2026-12-03",
    "p": 479,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-04",
+   "p": 479
   }
  ],
  "nome": "Dyson Asciugacapelli Supersonic R-Rosa Cipria/Oro rosa",
@@ -21,7 +25,7 @@
  "categoria": "Cura persona",
  "ean": "5025155118078",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  }

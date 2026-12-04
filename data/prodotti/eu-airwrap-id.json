@@ -17,6 +17,10 @@
    "d": "2026-12-03",
    "p": 549,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-04",
+   "p": 549
   }
  ],
  "nome": "Dyson Airwrap i.d. Lisci-Mossi",
@@ -24,7 +28,7 @@
  "url": "https://www.euronics.it/elettrodomestici/bellezza--salute--benessere/piastre/dyson---multi-styler-airwrap-i.d.-lisci-mossi-oro-rosa/252010204.html",
  "categoria": "Cura persona",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  },

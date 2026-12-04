@@ -12,6 +12,10 @@
   {
    "d": "2026-12-03",
    "p": 899
+  },
+  {
+   "d": "2026-12-04",
+   "p": 899
   }
  ],
  "nome": "Apple iPhone 16e 512GB Bianco",
@@ -20,7 +24,7 @@
  "categoria": "Smartphone",
  "ean": "0195950051513",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  }

@@ -12,6 +12,10 @@
   {
    "d": "2026-12-03",
    "p": 399.9
+  },
+  {
+   "d": "2026-12-04",
+   "p": 399.9
   }
  ],
  "nome": "Samsung Galaxy A56 5G, Smartphone con Funzioni intelligenti, Display",
@@ -20,7 +24,7 @@
  "categoria": "Smartphone",
  "ean": "8032325401233",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  }

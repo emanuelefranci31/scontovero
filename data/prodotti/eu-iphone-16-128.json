@@ -13,6 +13,10 @@
    "d": "2026-12-03",
    "p": 924,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-04",
+   "p": 881
   }
  ],
  "nome": "Apple iPhone 16 128GB-Nero",
@@ -21,7 +25,7 @@
  "categoria": "Smartphone",
  "ean": "0195949821899",
  "ultimoTentativo": {
-  "data": "2026-12-03",
+  "data": "2026-12-04",
   "ok": true,
   "errore": null
  }
