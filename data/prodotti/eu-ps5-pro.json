@@ -25,6 +25,11 @@
    "d": "2026-12-04",
    "p": 849,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-05",
+   "p": 849,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Sony PlayStation 5 Pro",
@@ -32,7 +37,7 @@
  "url": "https://www.euronics.it/gaming/playstation-5/console-ps5/sony-computer---playstation%C2%AE5-pro-console-white/242015606.html",
  "categoria": "Gaming",
  "ultimoTentativo": {
-  "data": "2026-12-04",
+  "data": "2026-12-05",
   "ok": true,
   "errore": null
  },
