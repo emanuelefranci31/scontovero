@@ -20,6 +20,10 @@
   {
    "d": "2026-12-05",
    "p": 99.8
+  },
+  {
+   "d": "2026-12-06",
+   "p": 99.8
   }
  ],
  "nome": "Philips Serie 3000 Airfryer XL 6.2L, Friggitrice ad aria 14-in-1, App",
@@ -28,7 +32,7 @@
  "categoria": "Cucina",
  "ean": "8710103972105",
  "ultimoTentativo": {
-  "data": "2026-12-05",
+  "data": "2026-12-06",
   "ok": true,
   "errore": null
  }

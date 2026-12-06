@@ -20,6 +20,10 @@
   {
    "d": "2026-12-05",
    "p": 299
+  },
+  {
+   "d": "2026-12-06",
+   "p": 333
   }
  ],
  "nome": "Garmin Forerunner 265 3,3 cm (1.3\") AMOLED 46 mm Digitale 416 x 416",
@@ -28,7 +32,7 @@
  "categoria": "Smartwatch",
  "ean": "0753759313715",
  "ultimoTentativo": {
-  "data": "2026-12-05",
+  "data": "2026-12-06",
   "ok": true,
   "errore": null
  }

@@ -21,6 +21,11 @@
    "d": "2026-12-05",
    "p": 59.99,
    "b": 99.99
+  },
+  {
+   "d": "2026-12-06",
+   "p": 59.99,
+   "b": 99.99
   }
  ],
  "nome": "Krups Vertuo Pop Nespresso by XN9205",
@@ -29,7 +34,7 @@
  "categoria": "Cucina",
  "ean": "3045380022096",
  "ultimoTentativo": {
-  "data": "2026-12-05",
+  "data": "2026-12-06",
   "ok": true,
   "errore": null
  }
