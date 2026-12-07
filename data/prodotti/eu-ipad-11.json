@@ -25,6 +25,10 @@
   {
    "d": "2026-12-06",
    "p": 889
+  },
+  {
+   "d": "2026-12-07",
+   "p": 889
   }
  ],
  "nome": "Apple iPad 11\" Wi-Fi 512GB (2025)-Blu",
@@ -33,7 +37,7 @@
  "categoria": "Informatica",
  "ean": "0195950088380",
  "ultimoTentativo": {
-  "data": "2026-12-06",
+  "data": "2026-12-07",
   "ok": true,
   "errore": null
  }

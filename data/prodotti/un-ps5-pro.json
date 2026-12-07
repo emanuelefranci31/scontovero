@@ -24,6 +24,10 @@
   {
    "d": "2026-12-06",
    "p": 899.99
+  },
+  {
+   "d": "2026-12-07",
+   "p": 899.99
   }
  ],
  "nome": "Sony Interactive Entertainment PlayStation 5 Pro 2 TB Wi-Fi Nero",
@@ -32,7 +36,7 @@
  "categoria": "Gaming",
  "ean": "0711719024040",
  "ultimoTentativo": {
-  "data": "2026-12-06",
+  "data": "2026-12-07",
   "ok": true,
   "errore": null
  }

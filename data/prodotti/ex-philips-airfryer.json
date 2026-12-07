@@ -24,6 +24,10 @@
   {
    "d": "2026-12-06",
    "p": 181.9
+  },
+  {
+   "d": "2026-12-07",
+   "p": 183.9
   }
  ],
  "nome": "Philips Airfryer Serie 5000 da 7.2L e Cottura a Vapore, Friggitrice",
@@ -32,7 +36,7 @@
  "categoria": "Cucina",
  "ean": "8720389067105",
  "ultimoTentativo": {
-  "data": "2026-12-06",
+  "data": "2026-12-07",
   "ok": true,
   "errore": null
  }
