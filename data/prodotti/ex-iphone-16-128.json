@@ -32,6 +32,10 @@
   {
    "d": "2026-12-07",
    "p": 992.9
+  },
+  {
+   "d": "2026-12-08",
+   "p": 992.9
   }
  ],
  "nome": "Apple iPhone 16 128GB Nero",
@@ -39,7 +43,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/iphone-16-128gb-nero/exp868275",
  "categoria": "Smartphone",
  "ultimoTentativo": {
-  "data": "2026-12-07",
+  "data": "2026-12-08",
   "ok": true,
   "errore": null
  },
