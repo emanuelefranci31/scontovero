@@ -33,6 +33,10 @@
   {
    "d": "2026-12-08",
    "p": 319
+  },
+  {
+   "d": "2026-12-09",
+   "p": 319
   }
  ],
  "nome": "Garmin Smart watch FORERUNNER 265, WHITESTONE-Bianco /Blu",
@@ -41,7 +45,7 @@
  "categoria": "Smartwatch",
  "ean": "0753759313722",
  "ultimoTentativo": {
-  "data": "2026-12-08",
+  "data": "2026-12-09",
   "ok": true,
   "errore": null
  }

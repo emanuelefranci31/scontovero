@@ -33,6 +33,10 @@
   {
    "d": "2026-12-08",
    "p": 69.99
+  },
+  {
+   "d": "2026-12-09",
+   "p": 69.99
   }
  ],
  "nome": "De’Longhi Macchina da caffè VERTUO POP ENV90.A Nespresso-Celeste",
@@ -41,7 +45,7 @@
  "categoria": "Cucina",
  "ean": "8004399024656",
  "ultimoTentativo": {
-  "data": "2026-12-08",
+  "data": "2026-12-09",
   "ok": true,
   "errore": null
  }

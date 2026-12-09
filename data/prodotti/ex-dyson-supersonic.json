@@ -32,6 +32,10 @@
   {
    "d": "2026-12-08",
    "p": 531.9
+  },
+  {
+   "d": "2026-12-09",
+   "p": 531.9
   }
  ],
  "nome": "Dyson Supersonic R Lisci Mossi RED Velvet Gold",
@@ -40,7 +44,7 @@
  "categoria": "Cura persona",
  "ean": "5025155133071",
  "ultimoTentativo": {
-  "data": "2026-12-08",
+  "data": "2026-12-09",
   "ok": true,
   "errore": null
  }
