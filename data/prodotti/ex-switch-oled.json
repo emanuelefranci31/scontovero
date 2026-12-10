@@ -47,9 +47,9 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/console-switch-oled-bianco/exp754389",
  "categoria": "Gaming",
  "ultimoTentativo": {
-  "data": "2026-12-09",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-10",
+  "ok": false,
+  "errore": "pagina non trovata (HTTP 404)"
  },
  "ean": "0045496453435"
 }

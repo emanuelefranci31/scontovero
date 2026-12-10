@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-09T19:04:06.833Z",
- "giorno": "2026-12-09",
- "letti": 80,
- "falliti": 0,
+ "aggiornato": "2026-12-10T20:59:33.450Z",
+ "giorno": "2026-12-10",
+ "letti": 78,
+ "falliti": 2,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -76,13 +76,13 @@
   },
   {
    "id": "ex-playstation-portal",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "pagina non trovata (HTTP 404)"
   },
   {
    "id": "ex-switch-oled",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "pagina non trovata (HTTP 404)"
   },
   {
    "id": "eu-iphone-17-256",

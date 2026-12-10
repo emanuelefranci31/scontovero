@@ -41,6 +41,11 @@
    "d": "2026-12-09",
    "p": 969,
    "b": 1129
+  },
+  {
+   "d": "2026-12-10",
+   "p": 969,
+   "b": 1129
   }
  ],
  "nome": "Apple iPhone 17 256GB Bianco",
@@ -49,7 +54,7 @@
  "categoria": "Smartphone",
  "ean": "0195950643701",
  "ultimoTentativo": {
-  "data": "2026-12-09",
+  "data": "2026-12-10",
   "ok": true,
   "errore": null
  }
