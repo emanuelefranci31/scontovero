@@ -42,6 +42,10 @@
   {
    "d": "2026-12-10",
    "p": 1999
+  },
+  {
+   "d": "2026-12-11",
+   "p": 1999
   }
  ],
  "nome": "Apple MacBook Air 13\" M5 Core 10 CPU 10 GPU 24GB 1TB SSD-Celeste",
@@ -50,7 +54,7 @@
  "categoria": "Informatica",
  "ean": "0195950692662",
  "ultimoTentativo": {
-  "data": "2026-12-10",
+  "data": "2026-12-11",
   "ok": true,
   "errore": null
  }

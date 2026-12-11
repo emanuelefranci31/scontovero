@@ -42,6 +42,10 @@
   {
    "d": "2026-12-10",
    "p": 594.9
+  },
+  {
+   "d": "2026-12-11",
+   "p": 549
   }
  ],
  "nome": "Dyson V15 Detect Absolute",
@@ -50,7 +54,7 @@
  "categoria": "Pulizia casa",
  "ean": "5025155136201",
  "ultimoTentativo": {
-  "data": "2026-12-10",
+  "data": "2026-12-11",
   "ok": true,
   "errore": null
  }
