@@ -47,6 +47,10 @@
   {
    "d": "2026-12-11",
    "p": 678
+  },
+  {
+   "d": "2026-12-12",
+   "p": 799
   }
  ],
  "nome": "Dyson Aspirapolvere V15 Detect Absolute",
@@ -55,7 +59,7 @@
  "categoria": "Pulizia casa",
  "ean": "5025155081754",
  "ultimoTentativo": {
-  "data": "2026-12-11",
+  "data": "2026-12-12",
   "ok": true,
   "errore": null
  }

@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-11T22:03:30.376Z",
- "giorno": "2026-12-11",
- "letti": 78,
- "falliti": 2,
+ "aggiornato": "2026-12-12T20:59:46.240Z",
+ "giorno": "2026-12-12",
+ "letti": 61,
+ "falliti": 19,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -51,38 +51,38 @@
   },
   {
    "id": "ex-iphone-17-256",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "ex-iphone-17-pro-max-256",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "ex-iphone-16-128",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "ex-dyson-v8-cyclone",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "ex-airwrap-origin",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "ex-playstation-portal",
    "ok": false,
-   "errore": "pagina non trovata (HTTP 404)"
+   "errore": "fetch failed"
   },
   {
    "id": "ex-switch-oled",
    "ok": false,
-   "errore": "pagina non trovata (HTTP 404)"
+   "errore": "fetch failed"
   },
   {
    "id": "eu-iphone-17-256",
@@ -136,8 +136,8 @@
   },
   {
    "id": "ex-airpods-4-anc",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-airpods-4-anc",
@@ -146,8 +146,8 @@
   },
   {
    "id": "ex-airpods-pro-3",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-airpods-pro-3",
@@ -171,8 +171,8 @@
   },
   {
    "id": "ex-switch-2",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-switch-2",
@@ -196,8 +196,8 @@
   },
   {
    "id": "ex-dyson-v15",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-dyson-v15",
@@ -211,8 +211,8 @@
   },
   {
    "id": "ex-dyson-supersonic",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-dyson-supersonic",
@@ -221,8 +221,8 @@
   },
   {
    "id": "ex-dyson-airwrap",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-dyson-airwrap",
@@ -236,8 +236,8 @@
   },
   {
    "id": "ex-magnifica-evo",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-magnifica-evo",
@@ -261,8 +261,8 @@
   },
   {
    "id": "ex-roborock-qrevo",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-roborock-qrevo",
@@ -296,8 +296,8 @@
   },
   {
    "id": "ex-macbook-air-13",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-macbook-air-13",
@@ -321,8 +321,8 @@
   },
   {
    "id": "ex-galaxy-watch-8",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-galaxy-watch-8",
@@ -361,8 +361,8 @@
   },
   {
    "id": "ex-philips-airfryer",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-philips-airfryer",
@@ -376,8 +376,8 @@
   },
   {
    "id": "ex-samsung-qled-55",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "fetch failed"
   },
   {
    "id": "un-samsung-qled-55",

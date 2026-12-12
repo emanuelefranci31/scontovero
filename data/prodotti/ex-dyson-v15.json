@@ -54,8 +54,8 @@
  "categoria": "Pulizia casa",
  "ean": "5025155136201",
  "ultimoTentativo": {
-  "data": "2026-12-11",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-12",
+  "ok": false,
+  "errore": "fetch failed"
  }
 }

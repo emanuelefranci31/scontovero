@@ -58,9 +58,9 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/v8-cyclone/exp923676",
  "categoria": "Pulizia casa",
  "ultimoTentativo": {
-  "data": "2026-12-11",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-12",
+  "ok": false,
+  "errore": "fetch failed"
  },
  "ean": "5025155136195"
 }

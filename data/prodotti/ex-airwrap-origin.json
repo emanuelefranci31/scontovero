@@ -56,9 +56,9 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/airwrap-origin/exp838862",
  "categoria": "Cura persona",
  "ultimoTentativo": {
-  "data": "2026-12-11",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-12",
+  "ok": false,
+  "errore": "fetch failed"
  },
  "ean": "5025155099421"
 }

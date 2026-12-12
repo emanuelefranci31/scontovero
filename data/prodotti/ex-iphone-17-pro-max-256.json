@@ -55,9 +55,9 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/iphone-17-pro-max-256gb-blu-profondo/exp899425",
  "categoria": "Smartphone",
  "ultimoTentativo": {
-  "data": "2026-12-11",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-12",
+  "ok": false,
+  "errore": "fetch failed"
  },
  "ean": "0195950639216"
 }
