@@ -49,6 +49,10 @@
   {
    "d": "2026-12-12",
    "p": 460
+  },
+  {
+   "d": "2026-12-13",
+   "p": 460
   }
  ],
  "nome": "Nintendo SWITCH 2-Nero",
@@ -57,7 +61,7 @@
  "categoria": "Gaming",
  "ean": "0045496321444",
  "ultimoTentativo": {
-  "data": "2026-12-12",
+  "data": "2026-12-13",
   "ok": true,
   "errore": null
  }
