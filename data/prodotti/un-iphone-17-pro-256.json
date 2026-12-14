@@ -61,6 +61,10 @@
    "d": "2026-12-13",
    "p": 1129,
    "b": 1179
+  },
+  {
+   "d": "2026-12-14",
+   "p": 1129
   }
  ],
  "nome": "Apple iPhone 17 Pro 256GB Argento",
@@ -69,7 +73,7 @@
  "categoria": "Smartphone",
  "ean": "0195950627169",
  "ultimoTentativo": {
-  "data": "2026-12-13",
+  "data": "2026-12-14",
   "ok": true,
   "errore": null
  }
