@@ -66,6 +66,11 @@
    "d": "2026-12-14",
    "p": 299,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-16",
+   "p": 299,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Roborock Aspirapolvere robot QREVO 5AE-Nero",
@@ -74,7 +79,7 @@
  "categoria": "Pulizia casa",
  "ean": "6936905900920",
  "ultimoTentativo": {
-  "data": "2026-12-14",
+  "data": "2026-12-16",
   "ok": true,
   "errore": null
  }
