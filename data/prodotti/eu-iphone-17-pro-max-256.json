@@ -74,8 +74,8 @@
  "categoria": "Smartphone",
  "ultimoTentativo": {
   "data": "2026-12-16",
-  "ok": true,
-  "errore": null
+  "ok": false,
+  "errore": "prezzo non trovato nella pagina"
  },
  "ean": "0195950639216"
 }

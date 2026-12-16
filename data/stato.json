@@ -1,13 +1,13 @@
 {
- "aggiornato": "2026-12-16T01:18:23.654Z",
+ "aggiornato": "2026-12-16T16:03:38.301Z",
  "giorno": "2026-12-16",
- "letti": 78,
- "falliti": 2,
+ "letti": 77,
+ "falliti": 3,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "prezzo non trovato nella pagina"
   },
   {
    "id": "eu-ps5-slim",
