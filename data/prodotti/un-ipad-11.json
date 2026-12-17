@@ -60,6 +60,10 @@
   {
    "d": "2026-12-16",
    "p": 459
+  },
+  {
+   "d": "2026-12-17",
+   "p": 459
   }
  ],
  "nome": "Apple iPad 11'' Wi-Fi 128GB Rosa",
@@ -68,7 +72,7 @@
  "categoria": "Informatica",
  "ean": "0195950087000",
  "ultimoTentativo": {
-  "data": "2026-12-16",
+  "data": "2026-12-17",
   "ok": true,
   "errore": null
  }
