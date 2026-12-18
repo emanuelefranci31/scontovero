@@ -64,6 +64,10 @@
   {
    "d": "2026-12-17",
    "p": 549
+  },
+  {
+   "d": "2026-12-18",
+   "p": 549
   }
  ],
  "nome": "Samsung Neo QLED AI TV 55\" QE55QN70FAUXZT 4K Mini LED, Processore NQ4",
@@ -72,7 +76,7 @@
  "categoria": "TV",
  "ean": "8806095916736",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }

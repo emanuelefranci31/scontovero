@@ -60,6 +60,10 @@
   {
    "d": "2026-12-17",
    "p": 141.9
+  },
+  {
+   "d": "2026-12-18",
+   "p": 142.9
   }
  ],
  "nome": "Apple Airpods 4 con Active Noise Cancellation",
@@ -68,7 +72,7 @@
  "categoria": "Audio",
  "ean": "0195949689673",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }

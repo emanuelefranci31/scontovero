@@ -64,6 +64,10 @@
   {
    "d": "2026-12-17",
    "p": 869
+  },
+  {
+   "d": "2026-12-18",
+   "p": 869
   }
  ],
  "nome": "Apple iPhone 16 128GB Nero",
@@ -72,7 +76,7 @@
  "categoria": "Smartphone",
  "ean": "0195949821899",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }

@@ -65,6 +65,11 @@
    "d": "2026-12-17",
    "p": 459.9,
    "b": 492.9
+  },
+  {
+   "d": "2026-12-18",
+   "p": 459.9,
+   "b": 492.9
   }
  ],
  "nome": "Nintendo Switch 2",
@@ -73,7 +78,7 @@
  "categoria": "Gaming",
  "ean": "0045496337414",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }

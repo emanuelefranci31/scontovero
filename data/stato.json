@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-17T11:46:25.079Z",
- "giorno": "2026-12-17",
- "letti": 78,
- "falliti": 2,
+ "aggiornato": "2026-12-18T11:26:22.923Z",
+ "giorno": "2026-12-18",
+ "letti": 77,
+ "falliti": 3,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -361,8 +361,8 @@
   },
   {
    "id": "ex-philips-airfryer",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "pagina non trovata (HTTP 404)"
   },
   {
    "id": "un-philips-airfryer",

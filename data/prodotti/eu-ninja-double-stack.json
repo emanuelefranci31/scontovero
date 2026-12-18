@@ -71,6 +71,10 @@
   {
    "d": "2026-12-17",
    "p": 170
+  },
+  {
+   "d": "2026-12-18",
+   "p": 170
   }
  ],
  "nome": "Ninja FRIGGITRICE AD ARIA 9,5 LT SL400EU-Grigio",
@@ -79,7 +83,7 @@
  "categoria": "Cucina",
  "ean": "0622356280822",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }

@@ -67,6 +67,10 @@
   {
    "d": "2026-12-17",
    "p": 114
+  },
+  {
+   "d": "2026-12-18",
+   "p": 114
   }
  ],
  "nome": "Apple AirPods 4  con custodia di ricarica usb-c e Cancellazione",
@@ -75,7 +79,7 @@
  "categoria": "Audio",
  "ean": "0195949689673",
  "ultimoTentativo": {
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "ok": true,
   "errore": null
  }
