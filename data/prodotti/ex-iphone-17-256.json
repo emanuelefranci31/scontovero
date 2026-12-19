@@ -74,6 +74,11 @@
    "d": "2026-12-18",
    "p": 969.9,
    "b": 1076.9
+  },
+  {
+   "d": "2026-12-19",
+   "p": 969.9,
+   "b": 1076.9
   }
  ],
  "nome": "Apple iPhone 17 256GB Lavanda",
@@ -81,7 +86,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/iphone-17-256gb-lavanda/exp899450",
  "categoria": "Smartphone",
  "ultimoTentativo": {
-  "data": "2026-12-18",
+  "data": "2026-12-19",
   "ok": true,
   "errore": null
  },

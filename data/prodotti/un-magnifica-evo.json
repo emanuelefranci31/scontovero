@@ -71,6 +71,10 @@
   {
    "d": "2026-12-18",
    "p": 399
+  },
+  {
+   "d": "2026-12-19",
+   "p": 399
   }
  ],
  "nome": "De’Longhi Magnifica Evo Next - Macchina Automatica per Caffè in",
@@ -79,7 +83,7 @@
  "categoria": "Cucina",
  "ean": "8004399029125",
  "ultimoTentativo": {
-  "data": "2026-12-18",
+  "data": "2026-12-19",
   "ok": true,
   "errore": null
  }
