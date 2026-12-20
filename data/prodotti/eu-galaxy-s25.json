@@ -89,6 +89,11 @@
    "d": "2026-12-19",
    "p": 599,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-20",
+   "p": 599,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Samsung Smartphone Galaxy S25 256GB-Icy Blue",
@@ -97,7 +102,7 @@
  "categoria": "Smartphone",
  "ean": "8806095853819",
  "ultimoTentativo": {
-  "data": "2026-12-19",
+  "data": "2026-12-20",
   "ok": true,
   "errore": null
  }
