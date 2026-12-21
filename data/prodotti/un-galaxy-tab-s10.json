@@ -80,6 +80,10 @@
   {
    "d": "2026-12-20",
    "p": 550
+  },
+  {
+   "d": "2026-12-21",
+   "p": 550
   }
  ],
  "nome": "Samsung Galaxy Tab S10 FE, Android Tablet, Display 10.9\" LCD, Wifi",
@@ -88,7 +92,7 @@
  "categoria": "Informatica",
  "ean": "8806097195733",
  "ultimoTentativo": {
-  "data": "2026-12-20",
+  "data": "2026-12-21",
   "ok": true,
   "errore": null
  }
