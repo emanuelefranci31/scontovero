@@ -89,6 +89,10 @@
   {
    "d": "2026-12-23",
    "p": 137
+  },
+  {
+   "d": "2026-12-24",
+   "p": 137
   }
  ],
  "nome": "JBL Diffusore waterproof e antiurto portatile FLIP 7-Nero",
@@ -97,7 +101,7 @@
  "categoria": "Audio",
  "ean": "1200130019272",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  }

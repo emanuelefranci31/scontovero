@@ -110,6 +110,11 @@
    "d": "2026-12-23",
    "p": 199,
    "b": 299.9
+  },
+  {
+   "d": "2026-12-24",
+   "p": 199,
+   "b": 299.9
   }
  ],
  "nome": "Bose QuietComfort Ultra (2nd Gen) Auricolare True Wireless Stereo",
@@ -118,7 +123,7 @@
  "categoria": "Audio",
  "ean": "0017817861120",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  }

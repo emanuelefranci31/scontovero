@@ -88,6 +88,10 @@
   {
    "d": "2026-12-23",
    "p": 1435.9
+  },
+  {
+   "d": "2026-12-24",
+   "p": 1349.99
   }
  ],
  "nome": "Apple iPhone 17 Pro Max 256GB Blu Profondo",
@@ -95,7 +99,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/iphone-17-pro-max-256gb-blu-profondo/exp899425",
  "categoria": "Smartphone",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  },

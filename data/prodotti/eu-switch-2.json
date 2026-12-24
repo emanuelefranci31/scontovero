@@ -89,6 +89,11 @@
   {
    "d": "2026-12-23",
    "p": 459
+  },
+  {
+   "d": "2026-12-24",
+   "p": 459,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Nintendo SWITCH 2-Nero",
@@ -97,7 +102,7 @@
  "categoria": "Gaming",
  "ean": "0045496321444",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  }

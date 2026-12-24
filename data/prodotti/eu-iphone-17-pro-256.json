@@ -101,6 +101,11 @@
    "d": "2026-12-23",
    "p": 1260,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2026-12-24",
+   "p": 1260,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple iPhone 17 Pro 256GB-Arancione Cosmico",
@@ -109,7 +114,7 @@
  "categoria": "Smartphone",
  "ean": "0195950627367",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  }

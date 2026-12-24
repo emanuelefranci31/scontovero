@@ -89,6 +89,10 @@
   {
    "d": "2026-12-23",
    "p": 447.9
+  },
+  {
+   "d": "2026-12-24",
+   "p": 438.9
   }
  ],
  "nome": "Dyson Airwrap Origin",
@@ -96,7 +100,7 @@
  "url": "https://www.expert.it/it/it/exp/shop/product/airwrap-origin/exp838862",
  "categoria": "Cura persona",
  "ultimoTentativo": {
-  "data": "2026-12-23",
+  "data": "2026-12-24",
   "ok": true,
   "errore": null
  },
