@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-24T12:34:24.016Z",
- "giorno": "2026-12-24",
- "letti": 76,
- "falliti": 4,
+ "aggiornato": "2026-12-25T12:19:50.680Z",
+ "giorno": "2026-12-25",
+ "letti": 75,
+ "falliti": 5,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -56,8 +56,8 @@
   },
   {
    "id": "ex-iphone-17-pro-max-256",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "pagina non trovata (HTTP 404)"
   },
   {
    "id": "ex-iphone-16-128",
