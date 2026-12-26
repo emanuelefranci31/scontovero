@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-25T12:19:50.680Z",
- "giorno": "2026-12-25",
- "letti": 75,
- "falliti": 5,
+ "aggiornato": "2026-12-26T11:46:49.740Z",
+ "giorno": "2026-12-26",
+ "letti": 74,
+ "falliti": 6,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -301,8 +301,8 @@
   },
   {
    "id": "un-macbook-air-13",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "prezzo non trovato nella pagina"
   },
   {
    "id": "eu-forerunner-265",

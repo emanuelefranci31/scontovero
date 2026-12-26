@@ -92,6 +92,10 @@
   {
    "d": "2026-12-25",
    "p": 251.9
+  },
+  {
+   "d": "2026-12-26",
+   "p": 379
   }
  ],
  "nome": "Samsung Galaxy WATCH8 40MM Bt, 2+32GB Silver",
@@ -100,7 +104,7 @@
  "categoria": "Smartwatch",
  "ean": "8806097415749",
  "ultimoTentativo": {
-  "data": "2026-12-25",
+  "data": "2026-12-26",
   "ok": true,
   "errore": null
  }

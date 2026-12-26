@@ -104,8 +104,8 @@
  "categoria": "Informatica",
  "ean": "0195950689372",
  "ultimoTentativo": {
-  "data": "2026-12-25",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-26",
+  "ok": false,
+  "errore": "prezzo non trovato nella pagina"
  }
 }
