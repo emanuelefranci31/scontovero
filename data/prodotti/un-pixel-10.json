@@ -100,6 +100,10 @@
   {
    "d": "2026-12-26",
    "p": 999
+  },
+  {
+   "d": "2026-12-27",
+   "p": 819
   }
  ],
  "nome": "Google Pixel 10 , 256GB, Nero ossidiana",
@@ -108,7 +112,7 @@
  "categoria": "Smartphone",
  "ean": "0840353926547",
  "ultimoTentativo": {
-  "data": "2026-12-26",
+  "data": "2026-12-27",
   "ok": true,
   "errore": null
  }

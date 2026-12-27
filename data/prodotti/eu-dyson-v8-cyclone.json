@@ -105,6 +105,10 @@
   {
    "d": "2026-12-26",
    "p": 299
+  },
+  {
+   "d": "2026-12-27",
+   "p": 279
   }
  ],
  "nome": "Dyson V8 Cyclone",
@@ -112,7 +116,7 @@
  "url": "https://www.euronics.it/elettrodomestici/pulizia--stiro-e-cucito/scope-elettriche/dyson---scopa-elettrica-v8-cyclone-grigio--verde/262005668.html",
  "categoria": "Pulizia casa",
  "ultimoTentativo": {
-  "data": "2026-12-26",
+  "data": "2026-12-27",
   "ok": true,
   "errore": null
  },
