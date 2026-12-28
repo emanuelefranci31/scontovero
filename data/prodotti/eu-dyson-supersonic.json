@@ -105,6 +105,10 @@
   {
    "d": "2026-12-27",
    "p": 479
+  },
+  {
+   "d": "2026-12-28",
+   "p": 479
   }
  ],
  "nome": "Dyson Asciugacapelli Supersonic R-Rosa Cipria/Oro rosa",
@@ -113,7 +117,7 @@
  "categoria": "Cura persona",
  "ean": "5025155118078",
  "ultimoTentativo": {
-  "data": "2026-12-27",
+  "data": "2026-12-28",
   "ok": true,
   "errore": null
  }

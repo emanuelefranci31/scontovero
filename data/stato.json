@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-27T11:53:52.404Z",
- "giorno": "2026-12-27",
- "letti": 74,
- "falliti": 6,
+ "aggiornato": "2026-12-28T14:26:04.793Z",
+ "giorno": "2026-12-28",
+ "letti": 73,
+ "falliti": 7,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -126,8 +126,8 @@
   },
   {
    "id": "un-pixel-10",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "prezzo non trovato nella pagina"
   },
   {
    "id": "eu-airpods-4-anc",
@@ -362,7 +362,7 @@
   {
    "id": "ex-philips-airfryer",
    "ok": false,
-   "errore": "pagina non trovata (HTTP 404)"
+   "errore": "pagina non trovata (HTTP 410)"
   },
   {
    "id": "un-philips-airfryer",

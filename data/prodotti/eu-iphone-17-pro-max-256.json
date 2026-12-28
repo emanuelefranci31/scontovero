@@ -114,6 +114,11 @@
   {
    "d": "2026-12-27",
    "p": 1299
+  },
+  {
+   "d": "2026-12-28",
+   "p": 1299,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Apple iPhone 17 Pro Max 256GB Blu Profondo",
@@ -121,7 +126,7 @@
  "url": "https://www.euronics.it/telefonia/smartphone-e-cellulari/iphone/apple---iphone-17-pro-max-256gb-blu-profondo/252011543.html",
  "categoria": "Smartphone",
  "ultimoTentativo": {
-  "data": "2026-12-27",
+  "data": "2026-12-28",
   "ok": true,
   "errore": null
  },

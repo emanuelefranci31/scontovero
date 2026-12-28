@@ -107,6 +107,10 @@
   {
    "d": "2026-12-27",
    "p": 329
+  },
+  {
+   "d": "2026-12-28",
+   "p": 329
   }
  ],
  "nome": "Dyson Asciugacapelli Supersonic",
@@ -115,7 +119,7 @@
  "categoria": "Cura persona",
  "ean": "5025155063644",
  "ultimoTentativo": {
-  "data": "2026-12-27",
+  "data": "2026-12-28",
   "ok": true,
   "errore": null
  }
