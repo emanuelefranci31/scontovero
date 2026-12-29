@@ -120,8 +120,8 @@
  "categoria": "Gaming",
  "ean": "0045496337414",
  "ultimoTentativo": {
-  "data": "2026-12-28",
-  "ok": true,
-  "errore": null
+  "data": "2026-12-29",
+  "ok": false,
+  "errore": "fetch failed"
  }
 }

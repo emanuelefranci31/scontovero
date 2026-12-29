@@ -109,6 +109,10 @@
   {
    "d": "2026-12-28",
    "p": 1100
+  },
+  {
+   "d": "2026-12-29",
+   "p": 1084
   }
  ],
  "nome": "Apple iPhone 17 256GB-Nero",
@@ -117,7 +121,7 @@
  "categoria": "Smartphone",
  "ean": "0195950643503",
  "ultimoTentativo": {
-  "data": "2026-12-28",
+  "data": "2026-12-29",
   "ok": true,
   "errore": null
  }
