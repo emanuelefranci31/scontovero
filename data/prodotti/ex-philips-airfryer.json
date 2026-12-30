@@ -68,8 +68,8 @@
  "categoria": "Cucina",
  "ean": "8720389067105",
  "ultimoTentativo": {
-  "data": "2026-12-29",
+  "data": "2026-12-30",
   "ok": false,
-  "errore": "fetch failed"
+  "errore": "pagina non trovata (HTTP 410)"
  }
 }

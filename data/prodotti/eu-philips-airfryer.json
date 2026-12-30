@@ -114,6 +114,10 @@
   {
    "d": "2026-12-29",
    "p": 79.9
+  },
+  {
+   "d": "2026-12-30",
+   "p": 79.9
   }
  ],
  "nome": "Philips Friggitrice ad aria series 1000 DA 4.2L NA120/00-Nero",
@@ -122,7 +126,7 @@
  "categoria": "Cucina",
  "ean": "8720389033827",
  "ultimoTentativo": {
-  "data": "2026-12-29",
+  "data": "2026-12-30",
   "ok": true,
   "errore": null
  }
