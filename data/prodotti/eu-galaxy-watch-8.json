@@ -117,6 +117,10 @@
   {
    "d": "2026-12-30",
    "p": 293
+  },
+  {
+   "d": "2026-12-31",
+   "p": 293
   }
  ],
  "nome": "Samsung Galaxy Watch8 44mm BT 2+32GB-Graphite",
@@ -125,7 +129,7 @@
  "categoria": "Smartwatch",
  "ean": "8806097415671",
  "ultimoTentativo": {
-  "data": "2026-12-30",
+  "data": "2026-12-31",
   "ok": true,
   "errore": null
  }

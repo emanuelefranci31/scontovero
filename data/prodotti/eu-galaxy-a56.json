@@ -117,6 +117,10 @@
   {
    "d": "2026-12-30",
    "p": 499
+  },
+  {
+   "d": "2026-12-31",
+   "p": 499
   }
  ],
  "nome": "Samsung Smartphone Galaxy A56 5G 128GB-Awesome Lightgray",
@@ -125,7 +129,7 @@
  "categoria": "Smartphone",
  "ean": "8806095982601",
  "ultimoTentativo": {
-  "data": "2026-12-30",
+  "data": "2026-12-31",
   "ok": true,
   "errore": null
  }
