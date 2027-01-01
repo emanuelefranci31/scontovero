@@ -1,8 +1,8 @@
 {
- "aggiornato": "2026-12-31T13:12:58.398Z",
- "giorno": "2026-12-31",
- "letti": 73,
- "falliti": 7,
+ "aggiornato": "2027-01-01T13:45:53.403Z",
+ "giorno": "2027-01-01",
+ "letti": 72,
+ "falliti": 8,
  "esiti": [
   {
    "id": "eu-iphone-17-pro-max-256",
@@ -261,8 +261,8 @@
   },
   {
    "id": "ex-roborock-qrevo",
-   "ok": true,
-   "errore": null
+   "ok": false,
+   "errore": "pagina non trovata (HTTP 404)"
   },
   {
    "id": "un-roborock-qrevo",

@@ -121,6 +121,10 @@
   {
    "d": "2026-12-31",
    "p": 399
+  },
+  {
+   "d": "2027-01-01",
+   "p": 399
   }
  ],
  "nome": "De’Longhi Macchina da caffè Magnifica Evo ECAM310.60.B-Nero",
@@ -129,7 +133,7 @@
  "categoria": "Cucina",
  "ean": "8004399029125",
  "ultimoTentativo": {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "ok": true,
   "errore": null
  }

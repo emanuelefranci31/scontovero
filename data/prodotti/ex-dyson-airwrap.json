@@ -114,6 +114,10 @@
   {
    "d": "2026-12-31",
    "p": 383.9
+  },
+  {
+   "d": "2027-01-01",
+   "p": 383.9
   }
  ],
  "nome": "Dyson Airwrap Origin",
@@ -122,7 +126,7 @@
  "categoria": "Cura persona",
  "ean": "5025155140635",
  "ultimoTentativo": {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "ok": true,
   "errore": null
  }

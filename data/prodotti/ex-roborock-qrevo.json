@@ -120,8 +120,8 @@
  "categoria": "Pulizia casa",
  "ean": "6936905906540",
  "ultimoTentativo": {
-  "data": "2026-12-31",
-  "ok": true,
-  "errore": null
+  "data": "2027-01-01",
+  "ok": false,
+  "errore": "pagina non trovata (HTTP 404)"
  }
 }

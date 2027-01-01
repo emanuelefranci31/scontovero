@@ -120,6 +120,10 @@
   {
    "d": "2026-12-31",
    "p": 209.99
+  },
+  {
+   "d": "2027-01-01",
+   "p": 209.99
   }
  ],
  "nome": "Amazon Kindle Paperwhite (16 GB) schermo antiriflesso da 7’’, la",
@@ -128,7 +132,7 @@
  "categoria": "Informatica",
  "ean": "0840268990992",
  "ultimoTentativo": {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "ok": true,
   "errore": null
  }

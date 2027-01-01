@@ -121,6 +121,10 @@
   {
    "d": "2026-12-31",
    "p": 762
+  },
+  {
+   "d": "2027-01-01",
+   "p": 762
   }
  ],
  "nome": "Samsung Galaxy Tab S10 FE+ 8+128GB WiFi-Gray",
@@ -129,7 +133,7 @@
  "categoria": "Informatica",
  "ean": "8806097197485",
  "ultimoTentativo": {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "ok": true,
   "errore": null
  }

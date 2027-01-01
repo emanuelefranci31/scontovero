@@ -153,6 +153,11 @@
    "d": "2026-12-31",
    "p": 886,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2027-01-01",
+   "p": 886,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "LG OLED evo 48\" OLED48G56LS",
@@ -160,7 +165,7 @@
  "url": "https://www.euronics.it/tv-e-audio/tv/tv-4k/lg---smart-tv-oled-evo-ai-uhd-4k-48-oled48g56ls-silver/252003151.html",
  "categoria": "TV",
  "ultimoTentativo": {
-  "data": "2026-12-31",
+  "data": "2027-01-01",
   "ok": true,
   "errore": null
  },
