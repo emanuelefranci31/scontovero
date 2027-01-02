@@ -124,6 +124,10 @@
   {
    "d": "2027-01-01",
    "p": 599.99
+  },
+  {
+   "d": "2027-01-02",
+   "p": 599.99
   }
  ],
  "nome": "Sony PlayStation 5 Digital Edition 825 GB Wi-Fi Nero, Bianco",
@@ -132,7 +136,7 @@
  "categoria": "Gaming",
  "ean": "0711719020837",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

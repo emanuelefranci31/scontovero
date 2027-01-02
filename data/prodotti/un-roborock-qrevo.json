@@ -125,6 +125,11 @@
    "d": "2027-01-01",
    "p": 649.9,
    "b": 699
+  },
+  {
+   "d": "2027-01-02",
+   "p": 649.9,
+   "b": 699
   }
  ],
  "nome": "Roborock Qrevo Edge 2 Pro Bianco",
@@ -133,7 +138,7 @@
  "categoria": "Pulizia casa",
  "ean": "6936905905000",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

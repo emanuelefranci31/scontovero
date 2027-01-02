@@ -127,6 +127,10 @@
   {
    "d": "2027-01-01",
    "p": 97
+  },
+  {
+   "d": "2027-01-02",
+   "p": 97
   }
  ],
  "nome": "JBL Flip 7, Sistema audio portatile waterproof con connettività",
@@ -135,7 +139,7 @@
  "categoria": "Audio",
  "ean": "1200130019326",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

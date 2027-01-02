@@ -125,6 +125,10 @@
   {
    "d": "2027-01-01",
    "p": 280
+  },
+  {
+   "d": "2027-01-02",
+   "p": 300
   }
  ],
  "nome": "Xiaomi Redmi Note 15 5G (8/256GB)-Black",
@@ -133,7 +137,7 @@
  "categoria": "Smartphone",
  "ean": "8033779084515",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

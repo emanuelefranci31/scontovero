@@ -129,6 +129,10 @@
   {
    "d": "2027-01-01",
    "p": 249
+  },
+  {
+   "d": "2027-01-02",
+   "p": 249
   }
  ],
  "nome": "Apple AirPods Pro 3",
@@ -136,7 +140,7 @@
  "url": "https://www.euronics.it/tv-e-audio/cuffie-e-auricolari/apple-airpods/apple---airpods-pro-3-bianco/252011697.html",
  "categoria": "Audio",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  },

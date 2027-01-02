@@ -124,6 +124,10 @@
   {
    "d": "2027-01-01",
    "p": 487.9
+  },
+  {
+   "d": "2027-01-02",
+   "p": 487.9
   }
  ],
  "nome": "Nintendo Switch 2",
@@ -132,7 +136,7 @@
  "categoria": "Gaming",
  "ean": "0045496337414",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

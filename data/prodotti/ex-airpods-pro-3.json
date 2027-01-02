@@ -124,6 +124,10 @@
   {
    "d": "2027-01-01",
    "p": 224.9
+  },
+  {
+   "d": "2027-01-02",
+   "p": 224.9
   }
  ],
  "nome": "Apple AirPods Pro (terza generazione)",
@@ -132,7 +136,7 @@
  "categoria": "Audio",
  "ean": "0195950543742",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

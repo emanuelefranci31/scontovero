@@ -139,6 +139,10 @@
   {
    "d": "2027-01-01",
    "p": 219
+  },
+  {
+   "d": "2027-01-02",
+   "p": 219
   }
  ],
  "nome": "Samsung Galaxy Watch8 Galaxy Watch 8, Bluetooth, 44mm",
@@ -147,7 +151,7 @@
  "categoria": "Smartwatch",
  "ean": "8806097415671",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

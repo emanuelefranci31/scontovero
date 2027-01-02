@@ -137,6 +137,11 @@
    "d": "2027-01-01",
    "p": 549,
    "disp": "OutOfStock"
+  },
+  {
+   "d": "2027-01-02",
+   "p": 549,
+   "disp": "OutOfStock"
   }
  ],
  "nome": "Dyson Scopa elettrica V15 DETECT ABSOLUTE",
@@ -145,7 +150,7 @@
  "categoria": "Pulizia casa",
  "ean": "5025155081754",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

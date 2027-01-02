@@ -125,6 +125,10 @@
   {
    "d": "2027-01-01",
    "p": 808
+  },
+  {
+   "d": "2027-01-02",
+   "p": 808
   }
  ],
  "nome": "Samsung Smart TV Q-LED UHD 4K 55\" QE55Q8FAAUXZT-Titan Gray",
@@ -133,7 +137,7 @@
  "categoria": "TV",
  "ean": "8806097120667",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

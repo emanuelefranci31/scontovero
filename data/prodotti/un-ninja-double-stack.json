@@ -127,6 +127,10 @@
   {
    "d": "2027-01-01",
    "p": 269.9
+  },
+  {
+   "d": "2027-01-02",
+   "p": 269.9
   }
  ],
  "nome": "Ninja Friggitrice ad aria Double Stack XL da 9,5 L bianca SL400EUWH",
@@ -135,7 +139,7 @@
  "categoria": "Cucina",
  "ean": "0622356303866",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

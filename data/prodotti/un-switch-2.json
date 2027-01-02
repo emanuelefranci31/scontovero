@@ -136,6 +136,10 @@
   {
    "d": "2027-01-01",
    "p": 479.9
+  },
+  {
+   "d": "2027-01-02",
+   "p": 479.9
   }
  ],
  "nome": "Nintendo Switch 2 console da gioco portatile 20,1 cm (7.9\") 256 GB",
@@ -144,7 +148,7 @@
  "categoria": "Gaming",
  "ean": "0045496321444",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }

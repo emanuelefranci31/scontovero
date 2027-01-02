@@ -125,6 +125,10 @@
   {
    "d": "2027-01-01",
    "p": 150
+  },
+  {
+   "d": "2027-01-02",
+   "p": 150
   }
  ],
  "nome": "Apple AirPods 4 con Active Noise Cancellation-White",
@@ -133,7 +137,7 @@
  "categoria": "Audio",
  "ean": "0195949689673",
  "ultimoTentativo": {
-  "data": "2027-01-01",
+  "data": "2027-01-02",
   "ok": true,
   "errore": null
  }
